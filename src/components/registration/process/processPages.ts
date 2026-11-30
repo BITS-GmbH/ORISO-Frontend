@@ -1,5 +1,5 @@
 import type { Journey, JourneyStep, LangMap } from '../../journey/journeyModel';
-import type { PageCondition } from './pageConditions';
+import type { AgencyRule, PageCondition } from './pageConditions';
 
 /**
  * The check-in of a Mailberatung journey as the admin grouped it into pages
@@ -22,7 +22,10 @@ interface StoredPage {
 	when?: PageCondition;
 }
 
-export type JourneyWithPages = Journey & { pages?: StoredPage[] };
+export type JourneyWithPages = Journey & {
+	pages?: StoredPage[];
+	agencyRules?: AgencyRule[];
+};
 
 const checkIn = (journey: Journey) => journey.phases.departure ?? [];
 

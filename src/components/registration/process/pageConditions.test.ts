@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	allowedAgencyIds,
 	answersOfShownSteps,
 	conditionHolds,
 	type ConditionRule
@@ -70,5 +71,29 @@ describe('page conditions', () => {
 		expect(
 			Object.keys(answersOfShownSteps(answers, new Set(['shown'])) ?? {})
 		).toEqual(['shown']);
+	});
+});
+
+describe('agency routing rules', () => {
+	const rule = (topicIds: number[], agencyIds: number[]) => ({
+		id: `r${agencyIds.join('')}`,
+		when: {
+			match: 'all' as const,
+			rules: [{ kind: 'topic' as const, topicIds }]
+		},
+		agencyIds
+	});
+
+	it('allows every centre while no rule holds', () => {
+		expect(
+			allowedAgencyIds([rule([31], [4])], { mainTopicId: 21 })
+		).toBeUndefined();
+		expect(allowedAgencyIds(undefined, {})).toBeUndefined();
+	});
+
+	it('narrows to the centres of the holding rules, together', () => {
+		const rules = [rule([31], [4, 5]), rule([31, 21], [5, 6])];
+		expect(allowedAgencyIds(rules, { mainTopicId: 31 })).toEqual([5]);
+		expect(allowedAgencyIds(rules, { mainTopicId: 21 })).toEqual([5, 6]);
 	});
 });

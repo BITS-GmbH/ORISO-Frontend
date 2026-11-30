@@ -10,6 +10,7 @@ import {
 import { TopicSelection } from '../topicSelection/TopicSelection';
 import { registrationMd3 as md3 } from '../registrationDesign/registrationDesign';
 import { ProcessPageView } from './ProcessPageStep';
+import { conditionHolds } from './pageConditions';
 import {
 	processPagesOf,
 	withAccountLast,
@@ -37,7 +38,7 @@ const isPreviewMessage = (data: unknown): data is ProcessPreviewMessage =>
  */
 export const ProcessPreview = () => {
 	const { t, i18n } = useTranslation();
-	const { updateRegistrationData, disabledNextButton } =
+	const { updateRegistrationData, disabledNextButton, registrationData } =
 		useContext(RegistrationContext);
 	const [message, setMessage] = useState<ProcessPreviewMessage>();
 	const { setLocale } = useContext(LocaleContext);
@@ -84,10 +85,20 @@ export const ProcessPreview = () => {
 	const pages = withAccountLast(processPagesOf(message.journey));
 	const index = Math.max(0, Math.min(message.page, pages.length - 1));
 	const page = pages[index];
-	const isLast = index >= pages.length - 1;
+	/* What the admin answers in the preview decides the branches, as in the
+	   real registration: "Weiter" and "Zurück" skip the pages it hides. */
+	const shown = (at: number) =>
+		conditionHolds(pages[at]?.when, registrationData ?? {});
+	const nextIndex = pages.findIndex((_, at) => at > index && shown(at));
+	const previousIndex = pages
+		.map((_, at) => at)
+		.filter((at) => at < index && shown(at))
+		.pop();
+	const shownCount = pages.filter((_, at) => shown(at)).length;
+	const isLast = nextIndex < 0;
 	const props = {
 		onChange,
-		onNextClick: () => !isLast && goTo(index + 1),
+		onNextClick: () => !isLast && goTo(nextIndex),
 		nextStepUrl: null,
 		prevStepUrl: null
 	};
@@ -106,7 +117,12 @@ export const ProcessPreview = () => {
 		>
 			<LinearProgress
 				variant="determinate"
-				value={((index + 1) / Math.max(pages.length, 1)) * 100}
+				value={
+					((pages.slice(0, index + 1).filter((_, at) => shown(at))
+						.length || 1) /
+						Math.max(shownCount, 1)) *
+					100
+				}
 				aria-hidden
 				sx={{
 					'height': 6,
@@ -121,6 +137,22 @@ export const ProcessPreview = () => {
 			>
 				{index + 1} / {pages.length}
 			</Typography>
+			{page && !shown(index) && (
+				<Typography
+					data-cy="process-preview-skipped"
+					sx={{
+						fontSize: 14,
+						color: md3.onSurfaceVariant,
+						bgcolor: md3.surfaceContainerHigh,
+						borderRadius: 2,
+						px: 2,
+						py: 1,
+						mb: 2
+					}}
+				>
+					{t('registration.process.previewSkipped')}
+				</Typography>
+			)}
 			{page &&
 				(isTopic ? (
 					<TopicSelection {...props} />
@@ -143,15 +175,17 @@ export const ProcessPreview = () => {
 			>
 				<Button
 					variant="text"
-					disabled={index === 0}
-					onClick={() => goTo(index - 1)}
+					disabled={previousIndex === undefined}
+					onClick={() =>
+						previousIndex !== undefined && goTo(previousIndex)
+					}
 				>
 					{t('registration.back')}
 				</Button>
 				<Button
 					variant="contained"
 					disabled={isLast || disabledNextButton}
-					onClick={() => goTo(index + 1)}
+					onClick={() => goTo(nextIndex)}
 					sx={{ borderRadius: 20, px: 4 }}
 				>
 					{isLast

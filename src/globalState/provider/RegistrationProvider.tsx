@@ -38,6 +38,7 @@ import {
 } from '../../api/apiGetJourney';
 import type { StepAnswers } from '../../components/journey/journeyModel';
 import type { JourneyWithPages } from '../../components/registration/process/processPages';
+import type { AgencyRule } from '../../components/registration/process/pageConditions';
 import { processSteps } from '../../components/registration/process/processSteps';
 
 export const RegistrationContext = createContext<RegistrationContextInterface>(
@@ -86,6 +87,8 @@ interface RegistrationContextInterface {
 	updateRegistrationData?: (data: Partial<RegistrationData>) => void;
 	registrationConsultingType?: ConsultingTypeInterface | null;
 	availableSteps?: RegistrationStep[];
+	/** The process's rules that narrow the centres by answers (ADR-039). */
+	processAgencyRules?: AgencyRule[];
 	hasConsultantError?: boolean;
 	hasAgencyError?: boolean;
 	hasTopicError?: boolean;
@@ -598,6 +601,7 @@ export function RegistrationProvider({ children }: PropsWithChildren<{}>) {
 			updateRegistrationData: updateRegistrationData,
 			registrationConsultingType,
 			availableSteps,
+			processAgencyRules: process?.agencyRules,
 			hasConsultantError,
 			hasAgencyError,
 			hasTopicError,
@@ -609,6 +613,7 @@ export function RegistrationProvider({ children }: PropsWithChildren<{}>) {
 			inviteTopicFailed,
 			retryRegistrationData,
 			availableSteps,
+			process,
 			disabledNextButton,
 			hasAgencyError,
 			hasConsultantError,

@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { UrlParamsContext } from '../../../globalState/provider/UrlParamsProvider';
 import { useAgenciesForRegistration } from '../../../containers/registration/hooks/useAgenciesForRegistration';
 import { useAgenciesSpeaking } from '../process/useAgenciesSpeaking';
+import { useAgenciesRouted } from '../process/useAgenciesRouted';
 import { Loading } from '../../../components/app/Loading';
 import { registrationScreenTitleSx } from '../registrationDesign/registrationDesign';
 import {
@@ -128,7 +129,7 @@ const CoreAgencySelection: FC<AgencySelectionProps> = ({
 	onChange
 }) => {
 	const { t } = useTranslation();
-	const { registrationData, updateRegistrationData } =
+	const { registrationData, updateRegistrationData, processAgencyRules } =
 		useContext(RegistrationContext);
 	const { consultant: preselectedConsultant } = useContext(UrlParamsContext);
 
@@ -144,8 +145,13 @@ const CoreAgencySelection: FC<AgencySelectionProps> = ({
 		topic: registrationData.mainTopic,
 		postcode: registrationData?.zipcode
 	});
-	const { agencies, matched: languageMatched } = useAgenciesSpeaking(
+	const { agencies: routed } = useAgenciesRouted(
 		nearby,
+		processAgencyRules,
+		registrationData ?? {}
+	);
+	const { agencies, matched: languageMatched } = useAgenciesSpeaking(
+		routed,
 		registrationData?.counsellingLanguage
 	);
 

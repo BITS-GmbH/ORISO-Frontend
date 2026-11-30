@@ -4182,6 +4182,9 @@
 			"FEMALE": "Weiblich",
 			"DIVERS": "Divers",
 			"NOT_PROVIDED": "Keine Angabe"
+		},
+		"process": {
+			"previewSkipped": "Mit den Antworten in dieser Vorschau würde diese Seite übersprungen."
 		}
 	},
 	"releaseNote": {

@@ -63,3 +63,27 @@ export const answersOfShownSteps = (
 	Object.fromEntries(
 		Object.entries(answers).filter(([stepId]) => shownStepIds.has(stepId))
 	);
+
+/**
+ * Routes by answers: while its condition holds, only these centres are offered.
+ * Several holding rules narrow together.
+ */
+export interface AgencyRule {
+	id: string;
+	when: PageCondition;
+	agencyIds: number[];
+}
+
+/** The centres the holding rules allow; `undefined` while none holds. */
+export const allowedAgencyIds = (
+	rules: AgencyRule[] | undefined,
+	data: ConditionData
+): number[] | undefined => {
+	const holding = (rules ?? []).filter(
+		(rule) => rule.when.rules.length > 0 && conditionHolds(rule.when, data)
+	);
+	if (holding.length === 0) return undefined;
+	return holding
+		.map((rule) => rule.agencyIds)
+		.reduce((allowed, ids) => allowed.filter((id) => ids.includes(id)));
+};
