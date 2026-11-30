@@ -69,6 +69,8 @@ interface SessionStorageData {
 	counsellingLanguage?: string;
 	/** Process blocks that fill the session's own fields (ADR-039). */
 	gender?: string;
+	/** The age block asks years, not an age code of the consulting type. */
+	ageInYears?: boolean;
 	topicIds?: number[];
 }
 

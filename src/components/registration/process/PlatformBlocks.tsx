@@ -72,7 +72,11 @@ export const AgeYearsInput: FC<BlockProps> = ({ step, language, onChange }) => {
 	const valid = isAge(value);
 	useReady(valid);
 	useEffect(() => {
-		onChange({ age: valid ? String(Number(value)) : undefined });
+		onChange(
+			valid
+				? { age: String(Number(value)), ageInYears: true }
+				: { age: undefined, ageInYears: undefined }
+		);
 	}, [onChange, valid, value]);
 	return (
 		<Box sx={{ display: 'grid', gap: 1.5 }} data-cy="registration-age">
