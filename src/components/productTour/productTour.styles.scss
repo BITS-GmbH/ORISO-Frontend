@@ -181,6 +181,13 @@
 			width: 100%;
 		}
 	}
+
+	&__hint {
+		margin: 0;
+		font-size: $font-size-secondary;
+		line-height: $line-height-primary;
+		color: var(--m3-on-surface-variant, $tertiary);
+	}
 }
 
 // The Help learning card owns the outer shell. Its launch options fit that
@@ -229,4 +236,47 @@
 			}
 		}
 	}
+}
+
+// A completed tour: check mark + "Abgeschlossen am …" (FE#2545), in the
+// launcher menu and on the Help → Rundgänge cards. Colour follows the text.
+.tourStatusLabel {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+
+	&__icon {
+		flex: none;
+		width: 16px;
+		height: 16px;
+		fill: currentcolor;
+	}
+}
+
+/*
+ * Spotlight cutout (react-joyride). Light: invisible, the scrim alone leads
+ * the eye to the bright cutout. Dark: a 50 % black scrim over a near-black UI
+ * hardly differs from the cutout, so the scrim deepens and the cutout gets a
+ * primary ring with a soft glow.
+ */
+.productTour__spotlightRing {
+	stroke: none;
+}
+
+html[data-oriso-personal-scheme='dark'] {
+	.react-joyride__spotlight > path:not(.productTour__spotlightRing) {
+		fill: rgba(0, 0, 0, 0.72);
+	}
+
+	.productTour__spotlightRing {
+		stroke: var(--m3-primary, #ffb4aa);
+		stroke-width: 3px;
+		filter: drop-shadow(0 0 6px var(--m3-primary, #ffb4aa));
+	}
+}
+
+// While a tour step shows, toasts sit below the tour card and its overlay
+// (Joyride z-index 53), so a toast never covers the step's buttons.
+body.productTour--running .MuiSnackbar-root {
+	z-index: 52;
 }

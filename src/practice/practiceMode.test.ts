@@ -52,8 +52,14 @@ describe('practice mode (module-level core)', () => {
 		globalThis.fetch = originalFetch;
 	});
 
-	it('knows the two practice tours of the spec', () => {
-		expect([...PRACTICE_TOUR_IDS]).toEqual([ACCEPT, SUPERVISION]);
+	it('knows the two practice flows of the spec and the Live-Chat, Gesprächskreis and Kalender tours (FE#2545)', () => {
+		expect([...PRACTICE_TOUR_IDS]).toEqual([
+			ACCEPT,
+			SUPERVISION,
+			'consultant-live-chat',
+			'consultant-group-circle',
+			'consultant-calendar'
+		]);
 	});
 
 	it('is inactive until entered, and exit returns to inactive', () => {
