@@ -21,6 +21,16 @@ const BLOCK_STEP: Partial<Record<string, string>> = {
 
 const STATS_POSTCODE_PAGE = 'page:stats-postcode';
 
+/** The standard page's heading; it also names the page in the stepper. */
+const STATS_POSTCODE_TITLE = {
+	de: 'Wo wohnen Sie?',
+	en: 'Where do you live?',
+	fr: 'Où habitez-vous ?',
+	ru: 'Где вы живёте?',
+	tr: 'Nerede yaşıyorsunuz?',
+	ti: 'ኣበይ ትነብሩ?'
+};
+
 /** The standard page of "Postleitzahl (Statistik)", where the registration has none of its own. */
 const statsPostcodePage = (shownIf?: ProcessPage['shownIf']): ProcessPage => ({
 	id: STATS_POSTCODE_PAGE,
@@ -30,7 +40,7 @@ const statsPostcodePage = (shownIf?: ProcessPage['shownIf']): ProcessPage => ({
 			id: 'stats-postcode',
 			kind: 'core',
 			core: 'postcodeStats',
-			title: {},
+			title: STATS_POSTCODE_TITLE,
 			description: {}
 		}
 	],

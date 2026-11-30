@@ -337,7 +337,10 @@ export const processPageStep = (
 	return {
 		component: Component,
 		name,
-		label: name.startsWith('seite-') ? label : undefined,
+		label:
+			name.startsWith('seite-') || name === 'stats-postcode'
+				? label
+				: undefined,
 		processPage: {
 			stepIds: page.steps.map((step) => step.id),
 			when: page.when,
