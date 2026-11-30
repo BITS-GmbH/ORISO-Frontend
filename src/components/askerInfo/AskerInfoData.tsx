@@ -11,8 +11,23 @@ import { useTranslation } from 'react-i18next';
 import { TopicSessionInterface } from '../../globalState/interfaces';
 
 export const AskerInfoData = () => {
-	const { t: translate } = useTranslation(['common', 'consultingTypes']);
+	const { t: translate, i18n } = useTranslation([
+		'common',
+		'consultingTypes'
+	]);
 	const { activeSession } = useContext(ActiveSessionContext);
+	/* A value stored as a code (an age range, a state) has a label; an age in
+	   years from a registration process (ADR-039) has none and shows as it is. */
+	const valueLabel = (type: string, value: string) => {
+		const key = handleNumericTranslation(
+			getUserDataTranslateBase(activeSession.item.consultingType),
+			type,
+			value as unknown as number
+		);
+		return i18n.exists(key, { ns: ['common', 'consultingTypes'] })
+			? translate(key)
+			: value;
+	};
 
 	const topic = useTopic(
 		(activeSession.item.topic as TopicSessionInterface).id
@@ -55,16 +70,7 @@ export const AskerInfoData = () => {
 							}
 						>
 							{item.value
-								? translate(
-										handleNumericTranslation(
-											getUserDataTranslateBase(
-												activeSession.item
-													.consultingType
-											),
-											item.type,
-											item.value
-										)
-									)
+								? valueLabel(item.type, item.value)
 								: translate('profile.noContent')}
 						</p>
 					</div>
