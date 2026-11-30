@@ -4179,6 +4179,25 @@
 		"stepScroll": {
 			"back": "Önceki adımlar",
 			"forward": "Sonraki adımlar"
+		},
+		"ageYears": {
+			"placeholder": "örn. 25",
+			"unit": "yaş"
+		},
+		"counsellingLanguage": {
+			"any": "Fark etmez, her dil olur",
+			"dropdown": "Dil seçin",
+			"headline": "Hangi dilde danışmanlık almak istersiniz?",
+			"noMatch": "Yakınınızda bu dilde danışmanlık veren kimse yok. Yakınınızdaki tüm danışma merkezleri burada."
+		},
+		"gender": {
+			"MALE": "Erkek",
+			"FEMALE": "Kadın",
+			"DIVERS": "Diğer",
+			"NOT_PROVIDED": "Belirtilmemiş"
+		},
+		"process": {
+			"previewSkipped": "Bu önizlemedeki yanıtlarla bu sayfa atlanırdı."
 		}
 	},
 	"releaseNote": {
@@ -5474,6 +5493,9 @@
 		},
 		"header": {
 			"title": "Danışan hakkında ek bilgiler"
+		},
+		"registrationAnswers": {
+			"title": "Kayıttaki bilgiler"
 		}
 	},
 	"videoCall": {

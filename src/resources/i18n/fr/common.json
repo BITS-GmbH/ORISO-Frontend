@@ -4179,6 +4179,25 @@
 		"stepScroll": {
 			"back": "Étapes précédentes",
 			"forward": "Étapes suivantes"
+		},
+		"ageYears": {
+			"placeholder": "p. ex. 25",
+			"unit": "ans"
+		},
+		"counsellingLanguage": {
+			"any": "Peu importe, toutes les langues me conviennent",
+			"dropdown": "Choisir une langue",
+			"headline": "Dans quelle langue souhaitez-vous être conseillé·e ?",
+			"noMatch": "Personne près de chez vous ne conseille dans cette langue. Voici tous les centres de conseil près de chez vous."
+		},
+		"gender": {
+			"MALE": "Masculin",
+			"FEMALE": "Féminin",
+			"DIVERS": "Divers",
+			"NOT_PROVIDED": "Non précisé"
+		},
+		"process": {
+			"previewSkipped": "Avec les réponses de cet aperçu, cette page serait sautée."
 		}
 	},
 	"releaseNote": {
@@ -5474,6 +5493,9 @@
 		},
 		"header": {
 			"title": "Informations complémentaires sur la personne"
+		},
+		"registrationAnswers": {
+			"title": "Informations de l’inscription"
 		}
 	},
 	"videoCall": {
