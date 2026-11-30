@@ -71,6 +71,8 @@ interface SessionStorageData {
 	gender?: string;
 	/** The age block asks years, not an age code of the consulting type. */
 	ageInYears?: boolean;
+	/** The person typed the postcode; a centre's own postcode no longer stands in for it. */
+	postcodeTyped?: boolean;
 	topicIds?: number[];
 }
 

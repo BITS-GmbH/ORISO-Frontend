@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react';
 import type { RegistrationStep } from '../registrationSteps';
+import type { RegistrationData } from '../../../globalState';
 import { conditionHolds, type ConditionData } from './pageConditions';
 
 /**
@@ -9,11 +10,13 @@ import { conditionHolds, type ConditionData } from './pageConditions';
  */
 export const useShownSteps = (
 	steps: RegistrationStep[] | undefined,
-	data: ConditionData
+	data: ConditionData & Partial<RegistrationData>
 ): RegistrationStep[] => {
 	const previous = useRef<RegistrationStep[]>([]);
-	const shown = (steps ?? []).filter((step) =>
-		conditionHolds(step.processPage?.when, data)
+	const shown = (steps ?? []).filter(
+		(step) =>
+			conditionHolds(step.processPage?.when, data) &&
+			(step.processPage?.shownIf?.(data) ?? true)
 	);
 	const key = shown.map((step) => step.name).join('|');
 	return useMemo(() => {

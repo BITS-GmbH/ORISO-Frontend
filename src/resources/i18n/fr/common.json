@@ -4198,6 +4198,16 @@
 		},
 		"process": {
 			"previewSkipped": "Avec les réponses de cet aperçu, cette page serait sautée."
+		},
+		"statsPostcode": {
+			"title": "Où habitez-vous ?",
+			"stays": "Votre centre de conseil reste {{centre}}.",
+			"placeholder": "p. ex. 10115"
+		},
+		"agencyList": {
+			"loading": "Chargement des centres de conseil …",
+			"none": "Il n’y a actuellement aucun centre de conseil pour ce thème.",
+			"single": "Votre centre de conseil : {{centre}}"
 		}
 	},
 	"releaseNote": {

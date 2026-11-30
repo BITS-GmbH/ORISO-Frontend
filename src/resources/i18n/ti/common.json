@@ -4172,6 +4172,16 @@
 		},
 		"process": {
 			"previewSkipped": "ብመልስታት ናይዚ ቅድመ-ርእይቶ፡ እዚ ገጽ ምተሰገረ።"
+		},
+		"statsPostcode": {
+			"title": "ኣበይ ትነብሩ?",
+			"stays": "ማእከል ምኽሪኹም {{centre}} ኮይኑ ይጸንሕ።",
+			"placeholder": "ንኣብነት 10115"
+		},
+		"agencyList": {
+			"loading": "ማእከላት ምኽሪ ይጽዓና ኣለዋ …",
+			"none": "ንዚ ኣርእስቲ ሕጂ ማእከል ምኽሪ የለን።",
+			"single": "ማእከል ምኽሪኹም፡ {{centre}}"
 		}
 	},
 	"releaseNote": {

@@ -4167,6 +4167,16 @@
 		},
 		"process": {
 			"previewSkipped": "With the answers given in this preview, this page would be skipped."
+		},
+		"statsPostcode": {
+			"title": "Where do you live?",
+			"stays": "Your counselling centre stays {{centre}}.",
+			"placeholder": "e.g. 10115"
+		},
+		"agencyList": {
+			"loading": "Loading the counselling centres …",
+			"none": "There is no counselling centre for this topic at the moment.",
+			"single": "Your counselling centre: {{centre}}"
 		}
 	},
 	"releaseNote": {

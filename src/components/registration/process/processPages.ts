@@ -1,5 +1,6 @@
 import type { Journey, JourneyStep, LangMap } from '../../journey/journeyModel';
 import type { AgencyRule, PageCondition } from './pageConditions';
+import type { RegistrationData } from '../../../globalState';
 
 /**
  * The check-in of a Mailberatung journey as the admin grouped it into pages
@@ -13,6 +14,8 @@ export interface ProcessPage {
 	steps: JourneyStep[];
 	/** Shown only when this holds; without it always. */
 	when?: PageCondition;
+	/** A page the registration adds itself, shown only when this holds. */
+	shownIf?: (data: Partial<RegistrationData>) => boolean;
 }
 
 interface StoredPage {
@@ -30,7 +33,11 @@ export type JourneyWithPages = Journey & {
 const checkIn = (journey: Journey) => journey.phases.departure ?? [];
 
 export const processPagesOf = (journey: JourneyWithPages): ProcessPage[] => {
-	const steps = checkIn(journey);
+	const checkInSteps = checkIn(journey);
+	// "Beratungsstelle finden" asks the postcode itself (ORISO-Frontend#2526).
+	const steps = checkInSteps.some((step) => step.core === 'agency')
+		? checkInSteps.filter((step) => step.core !== 'postcode')
+		: checkInSteps;
 	const byId = new Map(steps.map((step) => [step.id, step]));
 	const seen = new Set<string>();
 	const stored = (journey.pages ?? []).map((page) => ({

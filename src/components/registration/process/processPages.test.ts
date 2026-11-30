@@ -37,7 +37,6 @@ describe('registration process pages', () => {
 	it('shows one step per page without stored pages', () => {
 		expect(ids(journey())).toEqual([
 			['topic'],
-			['postcode'],
 			['agency'],
 			['username'],
 			['consent'],
@@ -57,11 +56,10 @@ describe('registration process pages', () => {
 		]);
 		expect(ids(grouped)).toEqual([
 			['topic'],
-			['postcode'],
 			['agency'],
 			['username', 'email', 'consent']
 		]);
-		expect(processPagesOf(grouped)[3].title.de).toBe('Zugang');
+		expect(processPagesOf(grouped)[2].title.de).toBe('Zugang');
 	});
 
 	it('puts the page that creates the account last', () => {
@@ -79,9 +77,19 @@ describe('registration process pages', () => {
 		const pages = withAccountLast(processPagesOf(journey()));
 		expect(pages.map((page) => page.steps.map((step) => step.id))).toEqual([
 			['topic'],
-			['postcode'],
 			['agency'],
 			['username', 'consent', 'email']
 		]);
+	});
+
+	it('lets "Beratungsstelle finden" ask the postcode a stored journey kept as a step of its own', () => {
+		const withoutFinder: JourneyWithPages = {
+			...journey(),
+			phases: {
+				departure: ['topic', 'postcode', 'username'].map(core)
+			}
+		};
+		expect(ids(journey()).flat()).not.toContain('postcode');
+		expect(ids(withoutFinder).flat()).toContain('postcode');
 	});
 });

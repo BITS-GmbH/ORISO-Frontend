@@ -25,7 +25,12 @@ export type RegistrationStep = {
 	name: string;
 	mandatoryFields?: string[];
 	/** A process page (ADR-039): its blocks, and when it is shown. */
-	processPage?: { stepIds: string[]; when?: PageCondition };
+	processPage?: {
+		stepIds: string[];
+		when?: PageCondition;
+		/** A page the registration adds itself, shown only when this holds. */
+		shownIf?: (data: Partial<RegistrationData>) => boolean;
+	};
 	condition?: (params: {
 		agency?: unknown;
 		topic?: unknown;

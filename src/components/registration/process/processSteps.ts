@@ -1,17 +1,78 @@
 import type { RegistrationStep } from '../registrationSteps';
 import { textIn } from '../../journey/journeyModel';
 import {
+	isAccountBlock,
 	processPagesOf,
 	withAccountLast,
 	type JourneyWithPages,
 	type ProcessPage
 } from './processPages';
 import { processPageStep, stepNameOf } from './ProcessPageStep';
+import { hasRealPostcode } from './CentreBlocks';
+
+const checkInOf = (journey: JourneyWithPages) => journey.phases.departure ?? [];
 
 const BLOCK_STEP: Partial<Record<string, string>> = {
 	topic: 'topic-selection',
 	postcode: 'zipcode',
-	agency: 'agency-selection'
+	agency: 'agency-selection',
+	agencyList: 'agency-selection'
+};
+
+const STATS_POSTCODE_PAGE = 'page:stats-postcode';
+
+/** The standard page of "Postleitzahl (Statistik)", where the registration has none of its own. */
+const statsPostcodePage = (shownIf?: ProcessPage['shownIf']): ProcessPage => ({
+	id: STATS_POSTCODE_PAGE,
+	title: {},
+	steps: [
+		{
+			id: 'stats-postcode',
+			kind: 'core',
+			core: 'postcodeStats',
+			title: {},
+			description: {}
+		}
+	],
+	shownIf
+});
+
+/**
+ * Where the person's own postcode is asked (ORISO-Frontend#2526): "Beratungsstelle
+ * finden" asks it itself, so "Postleitzahl (Statistik)" then goes. Where a link
+ * fixed the centre, it is always asked, on a standard page if the registration
+ * has no such block. A list of centres without it asks it only when the chosen
+ * centre has no postcode to stand in.
+ */
+const withStatsPostcode = (
+	pages: ProcessPage[],
+	finderAsked: boolean,
+	centreFixed: boolean
+): ProcessPage[] => {
+	const steps = pages.flatMap((page) => page.steps);
+	const hasStats = steps.some((step) => step.core === 'postcodeStats');
+	if (finderAsked) {
+		return pages.map((page) => ({
+			...page,
+			steps: page.steps.filter((step) => step.core !== 'postcodeStats')
+		}));
+	}
+	if (hasStats) return pages;
+	const extra = centreFixed
+		? statsPostcodePage()
+		: steps.some((step) => step.core === 'agencyList')
+			? statsPostcodePage(
+					(data) =>
+						Boolean(data.agency) &&
+						!hasRealPostcode(data.agency) &&
+						!data.postcodeTyped
+				)
+			: undefined;
+	if (!extra) return pages;
+	const last = pages[pages.length - 1];
+	return last?.steps.some(isAccountBlock)
+		? [...pages.slice(0, -1), extra, last]
+		: [...pages, extra];
 };
 
 /**
@@ -35,12 +96,21 @@ export const processSteps = (
 	});
 	// Names come from the whole process, before a link takes pages away, so a
 	// page keeps its name (and with it its address) however it is reached.
-	const named = withAccountLast(processPagesOf(journey)).map(
-		(page, index) => ({
-			page: kept(page),
-			name: stepNameOf(page, index)
-		})
-	);
+	const centreFixed = !present.has('agency-selection');
+	const finderAsked =
+		!centreFixed &&
+		checkInOf(journey).some((step) => step.core === 'agency');
+	const named = withStatsPostcode(
+		withAccountLast(processPagesOf(journey)),
+		finderAsked,
+		centreFixed
+	).map((page, index) => ({
+		page: kept(page),
+		name:
+			page.id === STATS_POSTCODE_PAGE
+				? 'stats-postcode'
+				: stepNameOf(page, index)
+	}));
 	return named
 		.filter(({ page }) => page.steps.length > 0)
 		.map(({ page, name }) => {

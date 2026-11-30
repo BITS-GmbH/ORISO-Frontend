@@ -32,6 +32,7 @@ import {
 } from '../registrationDesign/registrationDesign';
 import { isAccountBlock, type ProcessPage } from './processPages';
 import { LanguageInput } from './LanguageInput';
+import { AgencyList, StatsPostcode } from './CentreBlocks';
 import {
 	AgeYearsInput,
 	GenderInput,
@@ -123,6 +124,8 @@ const blockFor = (step: JourneyStep, props: StepProps, language: string) => {
 	if (step.core === 'topics') return <TopicsInput {...own} />;
 	if (step.core === 'postcode') return <ZipcodeInput {...props} />;
 	if (step.core === 'agency') return <AgencySelection {...props} />;
+	if (step.core === 'postcodeStats') return <StatsPostcode {...own} />;
+	if (step.core === 'agencyList') return <AgencyList {...own} />;
 	if (step.core === 'language')
 		return <LanguageInput onChange={props.onChange} />;
 	if (step.addon === 'age') return <AgeInput onChange={props.onChange} />;
@@ -141,8 +144,12 @@ export const ProcessPageView = ({
 	const latest = useRef(registrationData);
 	latest.current = registrationData;
 	const { onChange: stepOnChange } = props;
+	const hasPostcodeBlock = page.steps.some(
+		(step) => step.core === 'postcode'
+	);
 	const shared =
-		page.steps.filter((step) => step.kind !== 'question').length > 1;
+		page.steps.filter((step) => step.kind !== 'question').length > 1 ||
+		page.steps.some((step) => step.core === 'agency');
 	/* The registration keeps a step's input until "Weiter". Screens that share a
 	   page read each other's input (the centre list needs the postcode), so on
 	   such a page every input is taken over at once. */
@@ -241,11 +248,25 @@ export const ProcessPageView = ({
 					) : null;
 				}
 				const block = blockFor(step, blockProps, language);
-				return block ? (
+				if (!block) return null;
+				// "Beratungsstelle finden" asks the postcode, then lists what it finds.
+				return step.core === 'agency' && !hasPostcodeBlock ? (
+					<React.Fragment key={step.id}>
+						<Slot
+							id={`${step.id}:postcode`}
+							onDisabled={onDisabled}
+						>
+							<ZipcodeInput {...blockProps} />
+						</Slot>
+						<Slot id={step.id} onDisabled={onDisabled}>
+							{block}
+						</Slot>
+					</React.Fragment>
+				) : (
 					<Slot key={step.id} id={step.id} onDisabled={onDisabled}>
 						{block}
 					</Slot>
-				) : null;
+				);
 			})}
 		</Box>
 	);
@@ -262,7 +283,9 @@ const CANONICAL: Partial<Record<string, string>> = {
 const MANDATORY: Partial<Record<string, string[]>> = {
 	topic: ['mainTopic'],
 	postcode: ['zipcode'],
-	agency: ['agency'],
+	agency: ['zipcode', 'agency'],
+	postcodeStats: ['zipcode'],
+	agencyList: ['agency'],
 	username: ['username', 'password']
 };
 
@@ -317,7 +340,8 @@ export const processPageStep = (
 		label: name.startsWith('seite-') ? label : undefined,
 		processPage: {
 			stepIds: page.steps.map((step) => step.id),
-			when: page.when
+			when: page.when,
+			shownIf: page.shownIf
 		},
 		mandatoryFields: page.steps.flatMap(
 			(step) => MANDATORY[step.core ?? ''] ?? []

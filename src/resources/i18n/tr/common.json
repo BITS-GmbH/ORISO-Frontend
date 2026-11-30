@@ -4198,6 +4198,16 @@
 		},
 		"process": {
 			"previewSkipped": "Bu önizlemedeki yanıtlarla bu sayfa atlanırdı."
+		},
+		"statsPostcode": {
+			"title": "Nerede yaşıyorsunuz?",
+			"stays": "Danışma merkeziniz {{centre}} olarak kalır.",
+			"placeholder": "örn. 10115"
+		},
+		"agencyList": {
+			"loading": "Danışma merkezleri yükleniyor …",
+			"none": "Bu konu için şu anda bir danışma merkezi yok.",
+			"single": "Danışma merkeziniz: {{centre}}"
 		}
 	},
 	"releaseNote": {

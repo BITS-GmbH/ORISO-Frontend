@@ -30,6 +30,8 @@ export type CoreElementId =
 	| 'age'
 	| 'gender'
 	| 'topics'
+	| 'postcodeStats'
+	| 'agencyList'
 	| 'username'
 	| 'consent'
 	| 'email'
@@ -95,6 +97,11 @@ export interface JourneyStep {
 	aspects?: PanelAspect[];
 	/** "Choose a topic" only: the link already set the topic, the screen is skipped. */
 	preselected?: boolean;
+	/** "Beratungsstellen-Liste" only (ORISO-Frontend#2526). */
+	agencyList?: {
+		scope: 'all' | 'withoutPostcode';
+		autoSelectSingle: boolean;
+	};
 }
 
 export interface Journey {
