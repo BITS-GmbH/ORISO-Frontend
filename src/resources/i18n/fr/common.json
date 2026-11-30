@@ -4201,7 +4201,6 @@
 		},
 		"statsPostcode": {
 			"title": "Où habitez-vous ?",
-			"stays": "Votre centre de conseil reste {{centre}}.",
 			"placeholder": "p. ex. 10115"
 		},
 		"agencyList": {

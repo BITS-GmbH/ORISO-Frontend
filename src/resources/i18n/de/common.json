@@ -4224,7 +4224,6 @@
 		},
 		"statsPostcode": {
 			"title": "Wo wohnen Sie?",
-			"stays": "Ihre Beratungsstelle bleibt {{centre}}.",
 			"placeholder": "z.B. 10115"
 		},
 		"agencyList": {

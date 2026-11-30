@@ -9,7 +9,6 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { RegistrationContext, RegistrationData } from '../../../globalState';
-import { UrlParamsContext } from '../../../globalState/provider/UrlParamsProvider';
 import { apiAgencySelection } from '../../../api';
 import type { AgencyDataInterface } from '../../../globalState/interfaces';
 import { useAppConfig } from '../../../hooks/useAppConfig';
@@ -46,13 +45,11 @@ const useReady = (ready: boolean) => {
 
 /**
  * "Postleitzahl (Statistik)": the person's own postcode, for the statistics.
- * It finds and filters nothing; on a centre's own link the enquiry stays with
- * that centre whatever is entered (ORISO-Frontend#2526).
+ * It finds and filters nothing (ORISO-Frontend#2526).
  */
 export const StatsPostcode: FC<BlockProps> = ({ step, language, onChange }) => {
 	const { t } = useTranslation();
 	const { registrationData } = useContext(RegistrationContext);
-	const { agency: linkAgency } = useContext(UrlParamsContext);
 	const [value, setValue] = useState(
 		registrationData?.postcodeTyped ? (registrationData.zipcode ?? '') : ''
 	);
@@ -63,7 +60,7 @@ export const StatsPostcode: FC<BlockProps> = ({ step, language, onChange }) => {
 	}, [onChange, valid, value]);
 	const title =
 		textIn(step.title, language) || t('registration.statsPostcode.title');
-	const centre = linkAgency?.name ?? registrationData?.agency?.name;
+	const description = textIn(step.description, language);
 	return (
 		<Box
 			sx={{ display: 'grid', gap: 1.5 }}
@@ -72,11 +69,11 @@ export const StatsPostcode: FC<BlockProps> = ({ step, language, onChange }) => {
 			<Typography component="h2" sx={registrationScreenTitleSx}>
 				{title}
 			</Typography>
-			<Typography sx={registrationScreenIntroSx}>
-				{linkAgency && centre
-					? t('registration.statsPostcode.stays', { centre })
-					: textIn(step.description, language)}
-			</Typography>
+			{description && (
+				<Typography sx={registrationScreenIntroSx}>
+					{description}
+				</Typography>
+			)}
 			<OrisoTextField
 				value={value}
 				onChange={(event) =>

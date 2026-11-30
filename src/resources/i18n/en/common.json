@@ -4170,7 +4170,6 @@
 		},
 		"statsPostcode": {
 			"title": "Where do you live?",
-			"stays": "Your counselling centre stays {{centre}}.",
 			"placeholder": "e.g. 10115"
 		},
 		"agencyList": {

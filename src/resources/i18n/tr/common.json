@@ -4201,7 +4201,6 @@
 		},
 		"statsPostcode": {
 			"title": "Nerede yaşıyorsunuz?",
-			"stays": "Danışma merkeziniz {{centre}} olarak kalır.",
 			"placeholder": "örn. 10115"
 		},
 		"agencyList": {
