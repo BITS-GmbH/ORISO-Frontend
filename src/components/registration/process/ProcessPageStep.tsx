@@ -291,7 +291,10 @@ const MANDATORY: Partial<Record<string, string[]>> = {
 
 export const stepNameOf = (page: ProcessPage, index: number) => {
 	if (page.steps.some(isAccountBlock)) return 'account-data';
+	// A page the admin named keeps its own name, and so its heading in the stepper.
+	const titled = Object.values(page.title ?? {}).some((text) => text?.trim());
 	if (
+		!titled &&
 		page.steps.length === 1 &&
 		!(index > 0 && page.steps[0].core === 'topic')
 	) {
