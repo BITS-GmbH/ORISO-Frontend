@@ -38,3 +38,17 @@ export const nextShownStepName = (
 	const shownNames = new Set(shown.map((step) => step.name));
 	return order.slice(at + 1).find((candidate) => shownNames.has(candidate));
 };
+
+/**
+ * Where a step the list no longer has leads, once a process replaced the
+ * platform's steps (the topic loads it): on after the last page the person saw
+ * that is still there.
+ */
+export const successorOfVisited = (
+	shown: RegistrationStep[],
+	visited: string[]
+) => {
+	const names = shown.map((step) => step.name);
+	const last = [...visited].reverse().find((name) => names.includes(name));
+	return last === undefined ? undefined : names[names.indexOf(last) + 1];
+};

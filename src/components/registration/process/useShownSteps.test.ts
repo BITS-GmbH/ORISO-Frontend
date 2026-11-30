@@ -2,7 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import type { RegistrationStep } from '../registrationSteps';
-import { nextShownStepName, useShownSteps } from './useShownSteps';
+import {
+	nextShownStepName,
+	successorOfVisited,
+	useShownSteps
+} from './useShownSteps';
 
 const page = (name: string, topicIds?: number[]): RegistrationStep => ({
 	name,
@@ -42,5 +46,17 @@ describe('shown registration steps', () => {
 		const shown = [steps[0], steps[2]];
 		expect(nextShownStepName(steps, shown, 'seite-2')).toBe('seite-3');
 		expect(nextShownStepName(steps, shown, 'unknown')).toBeUndefined();
+	});
+
+	it('goes on after the last page seen when the steps were replaced', () => {
+		const replaced = [
+			page('topic-selection'),
+			page('seite-3'),
+			page('account-data')
+		];
+		expect(
+			successorOfVisited(replaced, ['topic-selection', 'zipcode'])
+		).toBe('seite-3');
+		expect(successorOfVisited(replaced, ['gone'])).toBeUndefined();
 	});
 });

@@ -116,7 +116,11 @@ import {
 } from './groupInviteEntry/groupInviteEntryState';
 import { parseGroupChatInviteId } from '../groupChat/groupChatInviteLink';
 import { TemporaryJoinToggle } from './TemporaryJoinToggle';
-import { nextShownStepName, useShownSteps } from './process/useShownSteps';
+import {
+	nextShownStepName,
+	successorOfVisited,
+	useShownSteps
+} from './process/useShownSteps';
 import { answersOfShownSteps } from './process/pageConditions';
 
 /**
@@ -414,11 +418,13 @@ export const Registration = () => {
 	// welcome screen.
 	const activeStep = availableSteps[currStepIndex];
 
-	const hiddenStepSuccessor = nextShownStepName(
-		allSteps,
-		availableSteps,
-		step
-	);
+	const visitedSteps = React.useRef<string[]>([]);
+	if (activeStep && visitedSteps.current.at(-1) !== activeStep.name) {
+		visitedSteps.current.push(activeStep.name);
+	}
+	const hiddenStepSuccessor =
+		nextShownStepName(allSteps, availableSteps, step) ??
+		successorOfVisited(availableSteps, visitedSteps.current);
 
 	const firstStepUrl = useMemo(
 		() => makeStepUrl(availableSteps[0]?.name || 'topic-selection'),
