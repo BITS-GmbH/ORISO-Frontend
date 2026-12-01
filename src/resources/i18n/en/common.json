@@ -1,6 +1,11 @@
 {
 	"personalDisplay": {
 		"title": "Display",
+		"viaSidebar": {
+			"title": "Menu bar",
+			"label": "Display in the menu bar",
+			"description": "Shows “Display” (text size, colour scheme, contrast) as its own item in the menu bar. When it is off, you still find these settings here in your profile."
+		},
 		"accessibility": "Accessibility",
 		"textSize": "Text size",
 		"currentSize": "Selected text size",
@@ -85,8 +90,10 @@
 		"description": "How the list shows upcoming appointments. Applies on all devices.",
 		"scrollModel": {
 			"legend": "Scrolling",
-			"panes": "Two areas: the future above, the past below",
-			"single": "One timeline: the future opens only when you keep pulling past “Now”"
+			"panes": "Two areas",
+			"single": "One timeline",
+			"panesHint": "Upcoming appointments on top, past conversations below.",
+			"singleHint": "One continuous list: the future opens when you pull past \"Now\"."
 		},
 		"reveal": {
 			"legend": "When appointments are coming up, show",
@@ -1864,6 +1871,14 @@
 		}
 	},
 	"login": {
+		"progress": {
+			"secure": "Securing connection",
+			"verify": "Checking access",
+			"keys": "Preparing keys",
+			"decrypt": "Decrypting",
+			"session": "Opening session",
+			"counter": "Step {{current}} of {{total}}"
+		},
 		"button": {
 			"label": "Login"
 		},
@@ -2887,7 +2902,13 @@
 		},
 		"browserNotifications": {
 			"denied": {
-				"message": "You have opted out of receiving notifications for this browser. To enable push notifications, you must first allow them in your browser settings."
+				"message": "You have opted out of receiving notifications for this browser. To enable push notifications, you must first allow them in your browser settings.",
+				"title": "Blocked in this browser",
+				"intro": "Your browser does not allow notifications for this site. Only you can change that in the browser:",
+				"step1": "Click the lock or settings icon on the left of the address bar.",
+				"step2": "Set \"Notifications\" to \"Allow\".",
+				"step3": "Come back here and tap \"Check again\".",
+				"recheck": "Check again"
 			},
 			"description": "If you're online, we'll notify you in this browser when you've got a new message.",
 			"initialEnquiry": {
@@ -2946,7 +2967,11 @@
 				"button": {
 					"cancel": "Cancel",
 					"edit": "edit",
-					"save": "Save"
+					"save": "Save",
+					"change": "Change",
+					"set": "Set",
+					"changeField": "Change {{field}}",
+					"setField": "Set {{field}}"
 				}
 			},
 			"email": "E-mail address",
@@ -2982,7 +3007,8 @@
 					"empty": "No public link name is active yet. The UUID link is still used.",
 					"pending": "Waiting for admin approval: {{slug}}",
 					"rejected": "The last requested link name was rejected."
-				}
+				},
+				"emptyValue": "No custom name active yet"
 			},
 			"profileIcon": "Profile icon",
 			"register": {
@@ -3386,8 +3412,10 @@
 				},
 				"title": "Settings",
 				"keyboardShortcuts": "Keyboard Shortcuts",
-				"myLinks": "My links"
-			}
+				"myLinks": "My links",
+				"callDevices": "Camera & sound"
+			},
+			"favourites": "My defaults"
 		},
 		"spokenLanguages": {
 			"info": "Select the language(s) in which you can advise those seeking advice. German is preselected as the default language and cannot be removed.",
@@ -3553,7 +3581,38 @@
 			"conversation": "Counselling",
 			"usernameShown": "No display name – your username is shown",
 			"edit": "Change display name for {{name}}",
+			"set": "Set display name for {{name}}",
 			"inputLabel": "Display name for {{name}}"
+		},
+		"favourites": {
+			"title": "My defaults",
+			"description": "Calendar, conversation list and new circles open with these. You can switch at any time.",
+			"calendarView": "Calendar opens with",
+			"circleFormat": "New circle in the format",
+			"circleFormatLast": "As last used",
+			"listFilter": "My conversations opens with",
+			"listFilterAll": "All conversations",
+			"none": "As before (list)",
+			"everywhere": "Applies to your account, also in other browsers.",
+			"saveError": "Your choice could not be saved. Please try again."
+		},
+		"notificationsCard": {
+			"title": "Notifications",
+			"description": "How and where we tell you about something new.",
+			"email": {
+				"title": "By e-mail",
+				"description": "While you are not signed in."
+			},
+			"browser": {
+				"title": "In this browser",
+				"description": "Pop-ups while ORISO is open in this browser."
+			},
+			"lists": {
+				"title": "Sound, view and filter per list",
+				"description": "Set what you hear and see right in the list.",
+				"enquiries": "Set up Enquiries",
+				"sessions": "Set up Conversations"
+			}
 		}
 	},
 	"qrCode": {
@@ -4960,11 +5019,19 @@
 				"menu": "Appointment menu"
 			}
 		},
+		"draft": {
+			"tag": "Draft"
+		},
+		"fallback": {
+			"topic": "Enquiry",
+			"preview": "Waiting for a counsellor"
+		},
 		"deletedAsker": {
 			"title": "Deleted advice seeker",
 			"hint": "This chat was deleted. Personal data and messages are no longer available.",
 			"preview": "Chat was deleted",
-			"previewArchived": "Deleted · in archive"
+			"previewArchived": "Deleted · in archive",
+			"topicUnknown": "deleted"
 		}
 	},
 	"statusOverlay": {
@@ -5518,6 +5585,7 @@
 			"none": "No appointment has been set up for this conversation yet.",
 			"requestHint": "Write to your counsellor in the chat when it suits you.",
 			"requestHintBooking": "Choose a free time of your counsellor and book the appointment directly.",
+			"awaitingCounsellor": "You can book appointments as soon as a counsellor has accepted your enquiry.",
 			"request": "Request an appointment",
 			"loading": "Loading the appointment …",
 			"error": "The appointment could not be loaded right now. Please try again later.",
@@ -5649,11 +5717,12 @@
 			},
 			"6": {
 				"intro": "In the profile area you can manage personal and public information, enable out-of-office messaging during your vacation, change your password and use many other features (like setting up 2-factor authentication).",
+				"introWithPractice": "In the profile area you can manage personal and public information, enable out-of-office messaging during your vacation, change your password and use many other features (like setting up 2-factor authentication). <br /><br /> On a computer, you can also practise this under Help → Tours.",
 				"title": "Profile"
 			},
 			"done": "Ready",
 			"next": "Next",
-			"of": "from",
+			"of": "of",
 			"prev": "Back",
 			"step": "Step"
 		},
@@ -5686,6 +5755,46 @@
 				"off": "Off: the “?” button is hidden. You can still find your tours here."
 			},
 			"autoHide": "The “?” button hides itself while a conversation is open, a tour is running or the call bar is showing."
+		},
+		"practice": {
+			"step": {
+				"intro": {
+					"title": "Introduction",
+					"intro": "Welcome! In this practice you get to know your workspace with an invented request; nothing is sent or saved."
+				},
+				"enquiries": {
+					"title": "Requests",
+					"intro": "Here are all open requests that nobody has accepted yet, and your whole team sees this list. The oldest are at the top, so the first ones in do not wait."
+				},
+				"openEnquiry": {
+					"title": "Open the request",
+					"intro": "A practice request is waiting in the list. Click it and read what it is about."
+				},
+				"accept": {
+					"title": "Accept the request",
+					"intro": "Click “Accept request”: the request moves to “My consultations” and your team no longer sees it in the list."
+				},
+				"reply": {
+					"title": "Write your first reply",
+					"intro": "The request is yours now: at the top you see the automatic first response and the first message. Write a short reply and send it."
+				},
+				"answered": {
+					"title": "The answer is here",
+					"intro": "The advice seeker has answered you. This is how the counselling goes on in the chat."
+				},
+				"mySessions": {
+					"title": "My consultations",
+					"intro": "Here you find every request you have accepted, now including the practice request. The conversation worked on last is at the top."
+				},
+				"archive": {
+					"title": "Archive",
+					"intro": "You can archive quiet conversations: they are not deleted but kept under “Archive”. When someone writes again, the conversation comes back to your list."
+				},
+				"done": {
+					"title": "Well done!",
+					"intro": "You accepted a request and replied to it. You find more tours in your profile under “Help”; the button below ends the practice."
+				}
+			}
 		}
 	},
 	"anonymousChat": {
@@ -6450,44 +6559,6 @@
 				}
 			}
 		},
-		"practiceAccept": {
-			"title": "Practice: Accept a request",
-			"summary": "Practise accepting a request and writing the first reply in a protected practice area. All people and content are invented.",
-			"step": {
-				"navEnquiries": {
-					"title": "Open the requests",
-					"intro": "This is practice: all people are invented, and nothing is sent or saved. You will find new requests here under “Requests”."
-				},
-				"openEnquiry": {
-					"title": "Open the request",
-					"intro": "A practice request is waiting in the list. Click it to open it."
-				},
-				"openTeam": {
-					"title": "Open the team chat",
-					"intro": "The team chat is switched on for you: use it to check with your team before you accept. Click “Open team chat”."
-				},
-				"teamReply": {
-					"title": "Reply in the team",
-					"intro": "Read the message from your team and write a reply. When you accept the request, the team chat is closed."
-				},
-				"accept": {
-					"title": "Accept the request",
-					"intro": "Click “Accept request”: the request moves to “My consultations” and disappears from your team’s list."
-				},
-				"firstAnswer": {
-					"title": "First response and first message",
-					"intro": "The request is now yours. In the chat you can see the automatic first response and the advice seeker’s first message."
-				},
-				"reply": {
-					"title": "Write your first reply",
-					"intro": "Write the advice seeker a short reply and send it. It stays in the practice and is not saved anywhere."
-				},
-				"done": {
-					"title": "Well done!",
-					"intro": "Well done: you accepted a request and replied to it. Use the button below to end the practice."
-				}
-			}
-		},
 		"launcher": {
 			"eyebrow": "Help",
 			"title": "Tours",
@@ -6573,7 +6644,7 @@
 				},
 				"calls": {
 					"title": "Calls in supervision",
-					"intro": "Your organisation can allow audio and video calls in the supervision chat, even where they are off with advice seekers. The administration decides this; nobody is called in practice."
+					"intro": "Here you start a video or audio call with your supervision, where your organisation allows it. Try it: in the exercise nobody is called."
 				},
 				"appointment": {
 					"title": "An appointment with your supervisor",
@@ -6632,14 +6703,34 @@
 				},
 				"practiceStart": {
 					"title": "Start the circle",
-					"intro": "Participants wait here until you begin. Click \"Start video call\"."
+					"intro": "Participants wait here until you begin. Click \"Start video call\": the circle starts and the practice call opens."
 				},
-				"practiceCall": {
-					"title": "Video call",
-					"intro": "In a real circle you start the video call here. Click it: in the exercise you only see what happens, without camera or microphone."
+				"practiceStage": {
+					"title": "Your video call",
+					"intro": "On the left you see yourself, on the right Carimat, the practice robot, is speaking. The ring shows who is speaking. Nobody else sees or hears you."
+				},
+				"practiceMute": {
+					"title": "Mute",
+					"intro": "Click the microphone to mute yourself. A second click turns it back on."
+				},
+				"practiceCamera": {
+					"title": "Camera",
+					"intro": "Click the camera to turn your picture off. The others then see your initials."
+				},
+				"practiceMinimise": {
+					"title": "Minimise",
+					"intro": "Click here to minimise the call. You can keep working in the chat while the call runs."
+				},
+				"practiceExpand": {
+					"title": "Back to the full view",
+					"intro": "The call keeps running at the bottom right. Click here to open it in full again."
+				},
+				"practiceLeave": {
+					"title": "Leave the call",
+					"intro": "Click the red button to leave the call. You are back in the circle then."
 				},
 				"practiceDone": {
-					"intro": "Done: you created and started a conversation circle. In a real circle you share the invitation link beforehand so participants can join."
+					"intro": "Done: you created a conversation circle, started its video call and left it again. In a real circle you share the invitation link beforehand so participants can join."
 				},
 				"practiceConfigure": {
 					"title": "Counselling centre and date",
@@ -7319,27 +7410,95 @@
 			"moveHandle": "Move banner (arrow keys)"
 		},
 		"cards": {
-			"summary": {
-				"accept": "Accept an enquiry and write a first reply."
-			},
-			"title": "Practice area",
-			"subtitle": "Practise workflows on an invented case. No real data is used, and nothing you type here is saved.",
-			"empty": "There are currently no practice flows available for you.",
-			"badge": "Practice",
 			"phoneHint": "Please practise on a computer.",
-			"windowHint": "Please widen your browser window for this exercise.",
-			"action": {
-				"start": "Start practice",
-				"restart": "Practise again"
-			}
+			"windowHint": "Please widen your browser window for this exercise."
 		},
 		"error": {
 			"start": "The practice could not be started. Please try again."
 		},
+		"callStage": {
+			"title": "Conversation circle (practice)",
+			"label": "Practice video call",
+			"notice": "Practice: nobody else sees or hears you. Camera and microphone stay on this device.",
+			"noMedia": "Camera or microphone is not available. The exercise continues anyway.",
+			"you": "You",
+			"robotName": "{{name}} (practice)",
+			"line1": "Hello, I am {{name}}, the practice robot.",
+			"line2": "Nobody else can hear you. Try the buttons below."
+		},
 		"callStart": {
 			"title": "Video call (practice)",
 			"description": "This is where the video call for your circle starts. In the exercise, without camera or microphone.",
-			"close": "Got it"
+			"close": "Got it",
+			"kind": {
+				"video": {
+					"title": "Video call (practice)",
+					"description": "This starts the video call with your supervision. In the exercise nobody is called; camera and microphone stay off."
+				},
+				"audio": {
+					"title": "Call (practice)",
+					"description": "This starts the audio call with your supervision. In the exercise nobody is called; the microphone stays off."
+				},
+				"voice": {
+					"title": "Voice message (practice)",
+					"description": "This records a voice message. In the exercise nothing is recorded or sent."
+				}
+			}
+		},
+		"preview": {
+			"close": "Close",
+			"demo": "Demo",
+			"appTitle": {
+				"supervision": "Supervision",
+				"asker": "My counselling"
+			},
+			"line": {
+				"supervision": "Supervision for {{asker}}",
+				"asker": "Your counselling with {{counsellor}}"
+			},
+			"step": {
+				"idle": "The phone is ready, the app is open.",
+				"ringing": "Your call arrives, with your name.",
+				"connected": "The call is running.",
+				"ended": "The call has ended.",
+				"notified": "A notification shows your voice message.",
+				"opened": "The voice message is in the chat."
+			},
+			"try": {
+				"answer": "Try it: tap “Answer”",
+				"hangUp": "Try it: hang up",
+				"notice": "Try it: tap the notification",
+				"play": "Try it: play the voice message"
+			},
+			"hangUp": "Hang up",
+			"callEnded": "Call ended",
+			"voiceNotice": "New voice message",
+			"justNow": "just now",
+			"pause": "Pause",
+			"play": "Play",
+			"replay": "Again",
+			"speed": "Double speed",
+			"phoneOf": {
+				"supervisor": "The supervisor's phone",
+				"asker": "The advice seeker's phone"
+			},
+			"sampleData": "Sample data. Nothing is sent here and nobody is called.",
+			"you": "You",
+			"heading": {
+				"supervisor": "Perspective: supervisor",
+				"asker": "Perspective: advice seeker"
+			},
+			"scenes": "What should the phone show?",
+			"scene": {
+				"supervisor-video-call": "Video call",
+				"supervisor-audio-call": "Audio call",
+				"supervisor-voice-message": "Voice message",
+				"asker-video-call": "Video call"
+			},
+			"cast": {
+				"asker": "Sam Sample",
+				"supervisor": "Robin Example"
+			}
 		}
 	},
 	"counselling": {
@@ -7531,7 +7690,10 @@
 			"title": "My direct invitations",
 			"qr": "Show QR code",
 			"active": "{{name}} active",
-			"edit": "Edit {{name}}"
+			"edit": "Edit {{name}}",
+			"delete": "Delete {{name}}",
+			"pastShow": "Show expired ({{count}})",
+			"pastHide": "Hide expired"
 		},
 		"entry": {
 			"inactive": "This link is no longer active.",
@@ -7602,6 +7764,14 @@
 			"cancel": "Cancel",
 			"retry": "Try again",
 			"openOwnSessions": "Go to my conversations"
+		},
+		"delete": {
+			"action": "Delete",
+			"title": "Delete direct invitation?",
+			"text": "\"{{name}}\" will be deleted. The link will stop working. Conversations started through it stay.",
+			"confirm": "Delete",
+			"cancel": "Cancel",
+			"failed": "The direct invitation could not be deleted. Please try again."
 		}
 	},
 	"dashboard": {
@@ -8088,6 +8258,7 @@
 			"time": "Start",
 			"title": "Quick entry",
 			"who": "With whom",
+			"removePerson": "Remove {{name}}",
 			"freeNext": "Next free",
 			"lengthHours": "{{hours}} h",
 			"lengthMinutes": "{{minutes}} min",
@@ -8434,6 +8605,25 @@
 				"video": "Video",
 				"phone": "Phone"
 			}
+		},
+		"list": {
+			"allDay": "All day",
+			"chatFor": "Go to the chat with {{name}}",
+			"columnOf": "Appointments of {{name}}",
+			"empty": "No appointments in this period"
+		},
+		"info": {
+			"title": "Appointment info",
+			"back": "Back to the list",
+			"facts": "Appointment",
+			"topic": "Topic",
+			"date": "Date",
+			"time": "Time",
+			"duration": "Duration",
+			"with": "With",
+			"link": "Invitation link",
+			"copied": "Link copied",
+			"actions": "Actions"
 		}
 	},
 	"guestAccountMode": {
@@ -8476,7 +8666,8 @@
 				"conflict": "Your account is being deleted or is already permanent.",
 				"generic": "That did not work. Please try again."
 			}
-		}
+		},
+		"setByTraeger": "Set by your organisation."
 	},
 	"managePeople": {
 		"self": "(you)",
@@ -8604,5 +8795,23 @@
 			"skip": "Skip",
 			"done": "Done – “Next” takes you to the next step."
 		}
+	},
+	"callDevices": {
+		"title": "Camera, microphone & speaker",
+		"intro": "Your calls start with this choice. It applies only to this browser on this device.",
+		"camera": "Camera",
+		"microphone": "Microphone",
+		"speaker": "Speaker",
+		"browserDefault": "Browser default",
+		"start": "Test devices",
+		"startHint": "Your browser will then ask for camera and microphone access. Only then can you choose your devices.",
+		"asking": "Your browser is asking for camera and microphone access …",
+		"stop": "End test",
+		"retry": "Check again",
+		"speakerNotChoosable": "Your browser chooses the speaker itself. You can set it in your device's sound settings.",
+		"savedMissing": "“{{label}}” is not connected right now. Until it is, calls use the default device.",
+		"blur": "Blur background",
+		"blurNote": "Applies in video calls. Not available in every browser.",
+		"reset": "Reset choice"
 	}
 }

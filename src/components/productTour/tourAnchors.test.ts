@@ -259,6 +259,23 @@ const anchorContract: Array<{
 		anchor: 'profile-overview',
 		sourceFile: 'profile/Profile.tsx'
 	},
+	// The Einführung, watch-only and as practice (FE#2545): the Anfragen and
+	// "Meine Beratungen" lists and the real "Archiv" chip.
+	{
+		anchor: 'consultant-enquiries-list',
+		sourceFile: 'sessionsList/SessionsList.tsx',
+		expected:
+			/type === SESSION_LIST_TYPES\.ENQUIRY\s*\?\s*'consultant-enquiries-list'/
+	},
+	{
+		anchor: 'consultant-sessions-list',
+		sourceFile: 'sessionsList/SessionsList.tsx',
+		expected: /:\s*'consultant-sessions-list'/
+	},
+	{
+		anchor: 'sessions-archive-tab',
+		sourceFile: 'sessionsList/SessionsListToolbar.tsx'
+	},
 	// Settings cards: anchored inside each card's own component, so the
 	// card shell stays untouched. The three notification variants share one
 	// anchor; only one of them renders the first match.
@@ -272,7 +289,10 @@ const anchorContract: Array<{
 	},
 	{
 		anchor: 'settings-recovery',
-		sourceFile: 'profile/SecurityPrivacySettings.tsx'
+		sourceFile: 'profile/SecurityPrivacySettings.tsx',
+		// #2558: only while the card shows (password seal: when needed).
+		expected:
+			/data-tour-target=\{\s*showRecovery \? 'settings-recovery' : undefined\s*\}/
 	},
 	{
 		anchor: 'settings-delete-account',
@@ -288,7 +308,14 @@ const anchorContract: Array<{
 	},
 	{
 		anchor: 'settings-notifications',
-		sourceFile: 'profile/BrowserNotifications/index.tsx'
+		sourceFile: 'profile/BrowserNotifications/index.tsx',
+		// #2558: inside the counsellor's card that card carries it.
+		expected:
+			/data-tour-target=\{\s*embedded \? undefined : 'settings-notifications'\s*\}/
+	},
+	{
+		anchor: 'settings-notifications',
+		sourceFile: 'profile/NotificationsCard.tsx'
 	},
 	{
 		anchor: 'settings-display',

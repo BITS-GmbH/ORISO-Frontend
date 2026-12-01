@@ -1,6 +1,11 @@
 {
 	"personalDisplay": {
 		"title": "Görünüm",
+		"viaSidebar": {
+			"title": "Menü çubuğu",
+			"label": "Menü çubuğunda görünüm",
+			"description": "“Görünüm” (yazı boyutu, renk şeması, kontrast) menü çubuğunda ayrı bir öğe olarak gösterilir. Kapalıyken bu ayarları yine burada, profilinizde bulursunuz."
+		},
 		"accessibility": "Erişilebilirlik",
 		"textSize": "Metin boyutu",
 		"currentSize": "Seçilen metin boyutu",
@@ -85,8 +90,10 @@
 		"description": "Listenin yaklaşan randevuları nasıl gösterdiği. Tüm cihazlarda geçerlidir.",
 		"scrollModel": {
 			"legend": "Kaydırma",
-			"panes": "İki alan: üstte gelecek, altta geçmiş",
-			"single": "Tek zaman çizelgesi: gelecek ancak „Şimdi“nin ötesine çekmeye devam edince açılır"
+			"panes": "İki alan",
+			"single": "Tek zaman çizelgesi",
+			"panesHint": "Üstte yaklaşan randevular, altta geçmiş görüşmeler.",
+			"singleHint": "Kesintisiz tek liste: „Şimdi“nin ötesine çektiğinizde gelecek açılır."
 		},
 		"reveal": {
 			"legend": "Randevular yaklaşırken göster",
@@ -1854,6 +1861,14 @@
 		"zu": "isiZulu"
 	},
 	"login": {
+		"progress": {
+			"secure": "Bağlantı korunuyor",
+			"verify": "Erişim kontrol ediliyor",
+			"keys": "Anahtarlar hazırlanıyor",
+			"decrypt": "Şifre çözülüyor",
+			"session": "Oturum açılıyor",
+			"counter": "Adım {{current}} / {{total}}"
+		},
 		"button": {
 			"label": "Giriş yap"
 		},
@@ -2887,7 +2902,13 @@
 		},
 		"browserNotifications": {
 			"denied": {
-				"message": "Bu tarayıcı için bildirim almayı reddettiniz. Anlık bildirimleri etkinleştirmek için önce tarayıcı ayarlarınızda izin vermeniz gerekir."
+				"message": "Bu tarayıcı için bildirim almayı reddettiniz. Anlık bildirimleri etkinleştirmek için önce tarayıcı ayarlarınızda izin vermeniz gerekir.",
+				"title": "Bu tarayıcıda engellendi",
+				"intro": "Tarayıcınız bu site için bildirimlere izin vermiyor. Bunu yalnızca siz tarayıcıda değiştirebilirsiniz:",
+				"step1": "Adres çubuğunun solundaki kilit veya ayar simgesine tıklayın.",
+				"step2": "„Bildirimler“ seçeneğini „İzin ver“ olarak ayarlayın.",
+				"step3": "Buraya geri dönün ve „Tekrar kontrol et“e dokunun.",
+				"recheck": "Tekrar kontrol et"
 			},
 			"description": "Çevrimiçi iseniz, yeni bir mesaj aldığınızda sizi bu tarayıcıda bilgilendireceğiz.",
 			"initialEnquiry": {
@@ -2946,7 +2967,11 @@
 				"button": {
 					"cancel": "İptal",
 					"edit": "Düzenle",
-					"save": "Kaydet"
+					"save": "Kaydet",
+					"change": "Değiştir",
+					"set": "Belirle",
+					"changeField": "{{field}} değiştir",
+					"setField": "{{field}} belirle"
 				}
 			},
 			"email": "E-posta adresi",
@@ -2983,7 +3008,8 @@
 					"empty": "Henüz etkin bir herkese açık bağlantı adı yok. UUID bağlantısı kullanılmaya devam ediyor.",
 					"pending": "Bir yönetimin onayı bekleniyor: {{slug}}",
 					"rejected": "En son talep edilen bağlantı adı reddedildi."
-				}
+				},
+				"emptyValue": "Henüz etkin bir özel ad yok"
 			},
 			"profileIcon": "Profil resmi",
 			"register": {
@@ -3400,8 +3426,10 @@
 				},
 				"title": "Ayarlar",
 				"keyboardShortcuts": "Klavye Kısayolları",
-				"myLinks": "Bağlantılarım"
-			}
+				"myLinks": "Bağlantılarım",
+				"callDevices": "Kamera ve ses"
+			},
+			"favourites": "Varsayılanlarım"
 		},
 		"spokenLanguages": {
 			"info": "Tavsiye isteyenlere tavsiyede bulunabileceğiniz dil(ler)i seçin. Almanca varsayılan dil olarak önceden seçilidir ve kaldırılamaz.",
@@ -3567,7 +3595,38 @@
 			"conversation": "Danışmanlık",
 			"usernameShown": "Görünen ad yok – kullanıcı adınız görünür",
 			"edit": "{{name}} için görünen adı değiştir",
+			"set": "{{name}} için görünen adı belirle",
 			"inputLabel": "{{name}} için görünen ad"
+		},
+		"favourites": {
+			"title": "Varsayılanlarım",
+			"description": "Takvim, görüşme listesi ve yeni görüşme grupları bunlarla açılır. İstediğiniz zaman değiştirebilirsiniz.",
+			"calendarView": "Takvim şu görünümle açılır",
+			"circleFormat": "Yeni görüşme grubu biçimi",
+			"circleFormatLast": "En son kullanıldığı gibi",
+			"listFilter": "Görüşmelerim şununla açılır",
+			"listFilterAll": "Tüm görüşmeler",
+			"none": "Önceki gibi (liste)",
+			"everywhere": "Hesabınız için geçerlidir, diğer tarayıcılarda da.",
+			"saveError": "Seçiminiz kaydedilemedi. Lütfen tekrar deneyin."
+		},
+		"notificationsCard": {
+			"title": "Bildirimler",
+			"description": "Sizi yeniliklerden nasıl ve nerede haberdar ettiğimiz.",
+			"email": {
+				"title": "E-posta ile",
+				"description": "Oturum açık değilken."
+			},
+			"browser": {
+				"title": "Bu tarayıcıda",
+				"description": "ORISO bu tarayıcıda açık olduğu sürece açılır pencereler."
+			},
+			"lists": {
+				"title": "Liste başına ses, görünüm ve filtre",
+				"description": "Ne duyacağınızı ve göreceğinizi doğrudan listede ayarlayın.",
+				"enquiries": "Talepleri ayarla",
+				"sessions": "Görüşmeleri ayarla"
+			}
 		}
 	},
 	"qrCode": {
@@ -4995,7 +5054,15 @@
 			"title": "Silinmiş danışan",
 			"hint": "Bu sohbet silindi. Kişisel veriler ve mesajlar artık mevcut değil.",
 			"preview": "Sohbet silindi",
-			"previewArchived": "Silindi · arşivde"
+			"previewArchived": "Silindi · arşivde",
+			"topicUnknown": "silindi"
+		},
+		"draft": {
+			"tag": "Taslak"
+		},
+		"fallback": {
+			"topic": "Talep",
+			"preview": "Danışmanlık bekliyor"
 		}
 	},
 	"statusOverlay": {
@@ -5550,6 +5617,7 @@
 			"none": "Bu görüşme için henüz bir randevu belirlenmedi.",
 			"requestHint": "Size ne zaman uygun olduğunu danışmanınıza sohbette yazın.",
 			"requestHintBooking": "Danışmanınızın boş bir zamanını seçin ve randevuyu doğrudan alın.",
+			"awaitingCounsellor": "Bir danışman talebinizi kabul eder etmez randevu alabilirsiniz.",
 			"request": "Randevu iste",
 			"loading": "Randevu yükleniyor …",
 			"error": "Randevu şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin.",
@@ -5681,11 +5749,12 @@
 			},
 			"6": {
 				"intro": "Profil alanında, kişisel ve genel bilgileri yönetebilir, tatiliniz sırasında ofis dışında mesajını etkinleştirebilir, şifrenizi değiştirebilir ve diğer birçok işlevi (2 faktörlü kimlik doğrulama ayarlama gibi) kullanabilirsiniz.",
+				"introWithPractice": "Profil alanında, kişisel ve genel bilgileri yönetebilir, tatiliniz sırasında ofis dışında mesajını etkinleştirebilir, şifrenizi değiştirebilir ve diğer birçok işlevi (2 faktörlü kimlik doğrulama ayarlama gibi) kullanabilirsiniz. <br /><br /> Bilgisayarda bunu Yardım → Turlar altında da deneyebilirsiniz.",
 				"title": "Profil"
 			},
 			"done": "Bitti",
 			"next": "Daha ileri",
-			"of": "itibaren",
+			"of": "/",
 			"prev": "Geri",
 			"step": "Adım"
 		},
@@ -5718,6 +5787,46 @@
 				"off": "Kapalı: „?“ düğmesi gizli. Turlarınızı yine burada bulabilirsiniz."
 			},
 			"autoHide": "„?“ düğmesi bir görüşme açıkken, bir tur sürerken veya arama çubuğu görünürken kendiliğinden gizlenir."
+		},
+		"practice": {
+			"step": {
+				"intro": {
+					"title": "Tanıtım",
+					"intro": "Hoş geldiniz! Bu alıştırmada çalışma alanınızı uydurma bir talep üzerinde tanıyorsunuz; hiçbir şey gönderilmez veya kaydedilmez."
+				},
+				"enquiries": {
+					"title": "Talepler",
+					"intro": "Burada henüz kimsenin kabul etmediği tüm açık talepler bulunur ve bu listeyi tüm ekibiniz görür. İlk gelenler beklemesin diye en eskiler en üsttedir."
+				},
+				"openEnquiry": {
+					"title": "Talebi aç",
+					"intro": "Listede bir alıştırma talebi bekliyor. Üzerine tıklayın ve ne hakkında olduğunu okuyun."
+				},
+				"accept": {
+					"title": "Talebi kabul et",
+					"intro": "“Talebi kabul et” düğmesine tıklayın: Talep “Danışmanlıklarım” bölümüne geçer ve ekibiniz onu artık listede görmez."
+				},
+				"reply": {
+					"title": "İlk yanıtı yaz",
+					"intro": "Talep artık sizin: Üstte otomatik ilk yanıtı ve ilk mesajı görürsünüz. Kısa bir yanıt yazıp gönderin."
+				},
+				"answered": {
+					"title": "Yanıt geldi",
+					"intro": "Danışan kişi size yanıt verdi. Danışmanlık sohbette böyle devam eder."
+				},
+				"mySessions": {
+					"title": "Danışmanlıklarım",
+					"intro": "Burada kabul ettiğiniz tüm talepler, artık alıştırma talebi de bulunur. En son üzerinde çalışılan görüşme en üsttedir."
+				},
+				"archive": {
+					"title": "Arşiv",
+					"intro": "Sessiz görüşmeleri arşivleyebilirsiniz: Silinmezler, “Arşiv” altında durur. Biri yeniden yazarsa görüşme listenize geri döner."
+				},
+				"done": {
+					"title": "Başardınız!",
+					"intro": "Bir talebi kabul edip yanıtladınız. Diğer turları profilinizde “Yardım” altında bulabilirsiniz; aşağıdaki düğme alıştırmayı bitirir."
+				}
+			}
 		}
 	},
 	"consultingTypes": {
@@ -6535,44 +6644,6 @@
 				}
 			}
 		},
-		"practiceAccept": {
-			"title": "Alıştırma: Talebi kabul etme",
-			"summary": "Korumalı alıştırma alanında bir talebi kabul etmeyi ve ilk yanıtı yazmayı deneyin. Tüm kişiler ve içerikler kurgusaldır.",
-			"step": {
-				"navEnquiries": {
-					"title": "Talepleri açın",
-					"intro": "Bu bir alıştırmadır: tüm kişiler kurgusaldır, hiçbir şey gönderilmez veya kaydedilmez. Yeni talepleri burada, “Talepler” altında bulursunuz."
-				},
-				"openEnquiry": {
-					"title": "Talebi açın",
-					"intro": "Listede sizi bir alıştırma talebi bekliyor. Açmak için üzerine tıklayın."
-				},
-				"openTeam": {
-					"title": "Ekip sohbetini açın",
-					"intro": "Ekip sohbeti sizde etkin: kabul etmeden önce ekibinizle konuşmanızı sağlar. “Ekip sohbetini aç” düğmesine tıklayın."
-				},
-				"teamReply": {
-					"title": "Ekibe yanıt verin",
-					"intro": "Ekipten gelen mesajı okuyun ve bir yanıt yazın. Talebi kabul ettiğinizde ekip sohbeti kapanır."
-				},
-				"accept": {
-					"title": "Talebi kabul edin",
-					"intro": "“Sorguyu kabul et” düğmesine tıklayın: talep danışmanlıklarınıza geçer ve ekibinizin listesinden kalkar."
-				},
-				"firstAnswer": {
-					"title": "İlk yanıt ve ilk mesaj",
-					"intro": "Talep artık sizin. Sohbette otomatik ilk yanıtı ve danışanın ilk mesajını görürsünüz."
-				},
-				"reply": {
-					"title": "İlk yanıtınızı yazın",
-					"intro": "Danışana kısa bir yanıt yazıp gönderin. Yanıt alıştırmada kalır ve hiçbir yere kaydedilmez."
-				},
-				"done": {
-					"title": "Tebrikler!",
-					"intro": "Güzel iş: bir talebi kabul ettiniz ve yanıtladınız. Alıştırmayı bitirmek için aşağıdaki düğmeyi kullanın."
-				}
-			}
-		},
 		"launcher": {
 			"eyebrow": "Yardım",
 			"title": "Turlar",
@@ -6717,14 +6788,34 @@
 				},
 				"practiceStart": {
 					"title": "Çemberi başlat",
-					"intro": "Katılımcılar siz başlayana kadar burada bekler. „Görüntülü aramayı başlat“a tıklayın."
+					"intro": "Katılımcılar siz başlayana kadar burada bekler. „Görüntülü aramayı başlat“a tıklayın: Çember başlar ve alıştırma araması açılır."
 				},
-				"practiceCall": {
-					"title": "Görüntülü arama",
-					"intro": "Gerçek bir çemberde görüntülü aramayı burada başlatırsınız. Tıklayın: alıştırmada yalnızca ne olduğunu görürsünüz, kamera ve mikrofon olmadan."
+				"practiceStage": {
+					"title": "Görüntülü aramanız",
+					"intro": "Solda kendinizi görürsünüz, sağda alıştırma robotu Carimat konuşur. Halka kimin konuştuğunu gösterir. Sizi başka kimse görmez veya duymaz."
+				},
+				"practiceMute": {
+					"title": "Sesi kapat",
+					"intro": "Sesinizi kapatmak için mikrofona tıklayın. İkinci tıklama tekrar açar."
+				},
+				"practiceCamera": {
+					"title": "Kamera",
+					"intro": "Görüntünüzü kapatmak için kameraya tıklayın. Diğerleri o zaman baş harflerinizi görür."
+				},
+				"practiceMinimise": {
+					"title": "Küçült",
+					"intro": "Aramayı küçültmek için buraya tıklayın. Arama sürerken sohbette çalışmaya devam edersiniz."
+				},
+				"practiceExpand": {
+					"title": "Büyük görünüme dön",
+					"intro": "Arama sağ altta devam ediyor. Tekrar büyütmek için buraya tıklayın."
+				},
+				"practiceLeave": {
+					"title": "Aramadan ayrıl",
+					"intro": "Aramadan ayrılmak için kırmızı düğmeye tıklayın. Sonra tekrar çemberdesiniz."
 				},
 				"practiceDone": {
-					"intro": "Tamamlandı: Bir sohbet çemberi oluşturup başlattınız. Gerçek bir çemberde katılımcılar gelebilsin diye davet bağlantısını önceden paylaşırsınız."
+					"intro": "Tamamlandı: Bir sohbet çemberi oluşturdunuz, görüntülü aramasını başlattınız ve ayrıldınız. Gerçek bir çemberde katılımcılar gelebilsin diye davet bağlantısını önceden paylaşırsınız."
 				},
 				"practiceConfigure": {
 					"title": "Danışma merkezi ve tarih",
@@ -7404,27 +7495,95 @@
 			"moveHandle": "Bildirimi taşı (ok tuşları)"
 		},
 		"cards": {
-			"summary": {
-				"accept": "Bir sorguyu kabul edin ve ilk yanıtı yazın."
-			},
-			"title": "Alıştırma alanı",
-			"subtitle": "İş akışlarını kurgusal bir vaka üzerinde deneyin. Gerçek veri kullanılmaz ve burada yazdıklarınız kaydedilmez.",
-			"empty": "Şu anda sizin için alıştırma yok.",
-			"badge": "Alıştırma",
 			"phoneHint": "Lütfen bilgisayarda alıştırma yapın.",
-			"windowHint": "Bu alıştırma için lütfen tarayıcı pencerenizi genişletin.",
-			"action": {
-				"start": "Alıştırmayı başlat",
-				"restart": "Yeniden alıştırma yap"
-			}
+			"windowHint": "Bu alıştırma için lütfen tarayıcı pencerenizi genişletin."
 		},
 		"error": {
 			"start": "Alıştırma başlatılamadı. Lütfen tekrar deneyin."
 		},
+		"callStage": {
+			"title": "Sohbet çemberi (alıştırma)",
+			"label": "Alıştırma görüntülü araması",
+			"notice": "Alıştırma: Sizi başka kimse görmez veya duymaz. Kamera ve mikrofon bu cihazda kalır.",
+			"noMedia": "Kamera veya mikrofon kullanılamıyor. Alıştırma yine de devam ediyor.",
+			"you": "Siz",
+			"robotName": "{{name}} (alıştırma)",
+			"line1": "Merhaba, ben {{name}}, alıştırma robotu.",
+			"line2": "Sizi başka kimse duymuyor. Aşağıdaki düğmeleri deneyin."
+		},
 		"callStart": {
 			"title": "Görüntülü arama (alıştırma)",
 			"description": "Çemberinizin görüntülü araması burada başlar. Alıştırmada kamera ve mikrofon olmadan.",
-			"close": "Anladım"
+			"close": "Anladım",
+			"kind": {
+				"video": {
+					"title": "Görüntülü arama (alıştırma)",
+					"description": "Süpervizyonunuzla görüntülü arama burada başlar. Alıştırmada kimse aranmaz, kamera ve mikrofon kapalı kalır."
+				},
+				"audio": {
+					"title": "Arama (alıştırma)",
+					"description": "Süpervizyonunuzla sesli arama burada başlar. Alıştırmada kimse aranmaz, mikrofon kapalı kalır."
+				},
+				"voice": {
+					"title": "Sesli mesaj (alıştırma)",
+					"description": "Burada sesli mesaj kaydedersiniz. Alıştırmada hiçbir şey kaydedilmez ve gönderilmez."
+				}
+			}
+		},
+		"preview": {
+			"close": "Kapat",
+			"demo": "Demo",
+			"appTitle": {
+				"supervision": "Süpervizyon",
+				"asker": "Danışmanlığım"
+			},
+			"line": {
+				"supervision": "{{asker}} için süpervizyon",
+				"asker": "{{counsellor}} ile danışmanlığınız"
+			},
+			"step": {
+				"idle": "Telefon hazır, uygulama açık.",
+				"ringing": "Aramanız adınızla birlikte gelir.",
+				"connected": "Görüşme sürüyor.",
+				"ended": "Arama sona erdi.",
+				"notified": "Bir bildirim sesli mesajınızı gösterir.",
+				"opened": "Sesli mesaj sohbette görünür."
+			},
+			"try": {
+				"answer": "Deneyin: „Yanıtla“ya dokunun",
+				"hangUp": "Deneyin: aramayı bitirin",
+				"notice": "Deneyin: bildirime dokunun",
+				"play": "Deneyin: sesli mesajı oynatın"
+			},
+			"hangUp": "Aramayı bitir",
+			"callEnded": "Arama sona erdi",
+			"voiceNotice": "Yeni sesli mesaj",
+			"justNow": "az önce",
+			"pause": "Duraklat",
+			"play": "Oynat",
+			"replay": "Tekrar",
+			"speed": "İki kat hız",
+			"phoneOf": {
+				"supervisor": "Süpervizörün telefonu",
+				"asker": "Danışan kişinin telefonu"
+			},
+			"sampleData": "Örnek veriler. Burada hiçbir şey gönderilmez ve kimse aranmaz.",
+			"you": "Siz",
+			"heading": {
+				"supervisor": "Perspektif: süpervizör",
+				"asker": "Perspektif: danışan kişi"
+			},
+			"scenes": "Telefon ne göstersin?",
+			"scene": {
+				"supervisor-video-call": "Görüntülü arama",
+				"supervisor-audio-call": "Sesli arama",
+				"supervisor-voice-message": "Sesli mesaj",
+				"asker-video-call": "Görüntülü arama"
+			},
+			"cast": {
+				"asker": "Sam Örnek",
+				"supervisor": "Robin Deneme"
+			}
 		}
 	},
 	"counselling": {
@@ -7616,7 +7775,10 @@
 			"title": "Doğrudan davetlerim",
 			"qr": "QR kodunu göster",
 			"active": "{{name}} etkin",
-			"edit": "{{name}} düzenle"
+			"edit": "{{name}} düzenle",
+			"delete": "{{name}} sil",
+			"pastShow": "Süresi dolanları göster ({{count}})",
+			"pastHide": "Süresi dolanları gizle"
 		},
 		"entry": {
 			"inactive": "Bu bağlantı artık etkin değil.",
@@ -7687,6 +7849,14 @@
 			"cancel": "İptal",
 			"retry": "Tekrar dene",
 			"openOwnSessions": "Görüşmelerime git"
+		},
+		"delete": {
+			"action": "Sil",
+			"title": "Doğrudan davet silinsin mi?",
+			"text": "\"{{name}}\" silinecek. Bağlantı artık çalışmayacak. Bu bağlantıyla başlayan görüşmeler kalır.",
+			"confirm": "Sil",
+			"cancel": "İptal",
+			"failed": "Doğrudan davet silinemedi. Lütfen tekrar deneyin."
 		}
 	},
 	"dashboard": {
@@ -8173,6 +8343,7 @@
 			"time": "Başlangıç",
 			"title": "Hızlı kayıt",
 			"who": "Kiminle",
+			"removePerson": "{{name}} kaldır",
 			"freeNext": "Sonraki boş",
 			"lengthHours": "{{hours}} sa",
 			"lengthMinutes": "{{minutes}} dk",
@@ -8519,6 +8690,25 @@
 				"video": "Görüntülü",
 				"phone": "Telefon"
 			}
+		},
+		"list": {
+			"allDay": "Tüm gün",
+			"chatFor": "{{name}} ile sohbete git",
+			"columnOf": "{{name}} randevuları",
+			"empty": "Bu dönemde randevu yok"
+		},
+		"info": {
+			"title": "Randevu bilgisi",
+			"back": "Listeye dön",
+			"facts": "Randevu",
+			"topic": "Konu",
+			"date": "Tarih",
+			"time": "Saat",
+			"duration": "Süre",
+			"with": "Kiminle",
+			"link": "Davet bağlantısı",
+			"copied": "Bağlantı kopyalandı",
+			"actions": "İşlemler"
 		}
 	},
 	"guestAccountMode": {
@@ -8535,6 +8725,7 @@
 			"PERMANENT": "Yeni misafirler kendi hesabını oluşturur."
 		},
 		"newGuestsOnly": "Yalnızca bağlantıyı bundan sonra açan kişiler için geçerlidir.",
+		"setByTraeger": "Kurumunuz belirler.",
 		"entry": {
 			"withoutAccount": "Hesapsız katıl",
 			"withAccount": "Hesap oluştur",
@@ -8689,5 +8880,23 @@
 			"skip": "Atla",
 			"done": "Tamam – “İleri” sizi sonraki adıma götürür."
 		}
+	},
+	"callDevices": {
+		"title": "Kamera, mikrofon ve hoparlör",
+		"intro": "Aramalarınız bu seçimle başlar. Yalnızca bu cihazdaki bu tarayıcı için geçerlidir.",
+		"camera": "Kamera",
+		"microphone": "Mikrofon",
+		"speaker": "Hoparlör",
+		"browserDefault": "Tarayıcı varsayılanı",
+		"start": "Cihazları test et",
+		"startHint": "Tarayıcınız kamera ve mikrofon için izin isteyecek. Ancak bundan sonra cihazlarınızı seçebilirsiniz.",
+		"asking": "Tarayıcınız kamera ve mikrofon için izin istiyor …",
+		"stop": "Testi bitir",
+		"retry": "Tekrar kontrol et",
+		"speakerNotChoosable": "Tarayıcınız hoparlörü kendisi seçer. Cihazınızın ses ayarlarından ayarlayabilirsiniz.",
+		"savedMissing": "„{{label}}“ şu anda bağlı değil. O zamana kadar arama varsayılan cihazı kullanır.",
+		"blur": "Arka planı bulanıklaştır",
+		"blurNote": "Görüntülü aramada çalışır. Her tarayıcıda kullanılamaz.",
+		"reset": "Seçimi sıfırla"
 	}
 }
