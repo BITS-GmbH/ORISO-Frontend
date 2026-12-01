@@ -61,13 +61,13 @@ interface SessionStorageData {
 	state?: string;
 	/** Set by a registration add-on (`registration.agency-finder`), sent with the registration. */
 	registrationRef?: string;
-	/** Answers to the own questions of the topic's process (ADR-039), per check-in step. */
+	/** Answers to the own questions of the topic's process (ADR-040), per check-in step. */
 	processAnswers?: Record<string, StepAnswers>;
 	/** The process those answers belong to; the server reads its questions from it. */
 	processJourneyId?: string;
 	/** The language the person wants to be counselled in; narrows the centres. */
 	counsellingLanguage?: string;
-	/** Process blocks that fill the session's own fields (ADR-039). */
+	/** Process blocks that fill the session's own fields (ADR-040). */
 	gender?: string;
 	/** The age block asks years, not an age code of the consulting type. */
 	ageInYears?: boolean;
@@ -93,7 +93,7 @@ interface RegistrationContextInterface {
 	updateRegistrationData?: (data: Partial<RegistrationData>) => void;
 	registrationConsultingType?: ConsultingTypeInterface | null;
 	availableSteps?: RegistrationStep[];
-	/** The process's rules that narrow the centres by answers (ADR-039). */
+	/** The process's rules that narrow the centres by answers (ADR-040). */
 	processAgencyRules?: AgencyRule[];
 	hasConsultantError?: boolean;
 	hasAgencyError?: boolean;

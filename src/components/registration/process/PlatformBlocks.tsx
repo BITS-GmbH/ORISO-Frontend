@@ -190,7 +190,7 @@ export const TopicsInput: FC<BlockProps> = ({ step, language, onChange }) => {
 };
 
 /**
- * The topic asked after other blocks (ADR-039): it picks the main topic, from
+ * The topic asked after other blocks (ADR-040): it picks the main topic, from
  * the topics ticked before when there were any.
  */
 export const TopicChoice: FC<BlockProps> = ({ step, language, onChange }) => {

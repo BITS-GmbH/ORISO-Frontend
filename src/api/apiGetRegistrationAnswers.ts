@@ -2,7 +2,7 @@ import { endpoints } from '../resources/scripts/endpoints';
 import type { LangMap } from '../components/journey/journeyModel';
 import { fetchData, FETCH_ERRORS, FETCH_METHODS } from './fetchData';
 
-/** One answered question of a registration process, frozen when it was given (ADR-039). */
+/** One answered question of a registration process, frozen when it was given (ADR-040). */
 export interface RegistrationAnswer {
 	questionId: string;
 	version: number;

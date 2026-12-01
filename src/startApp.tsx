@@ -102,12 +102,12 @@ if (container) {
 						component: ThemeDemo
 					},
 					{
-						// A link of its own from the Admin's registration builder (ADR-039).
+						// A link of its own from the Admin's registration builder (ADR-040).
 						route: { path: '/l/:slug' },
 						component: LinkEntry
 					},
 					{
-						// The Admin's registration builder shows its draft pages here (ADR-039).
+						// The Admin's registration builder shows its draft pages here (ADR-040).
 						route: { path: '/registration-preview' },
 						component: RegistrationProcessPreview
 					},

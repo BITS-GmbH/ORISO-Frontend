@@ -22,7 +22,7 @@ const LANGUAGES = [
 	'ti'
 ];
 
-/** The language of the counselling (ADR-039); "any" keeps every centre. */
+/** The language of the counselling (ADR-040); "any" keeps every centre. */
 export const LanguageInput: FC<{
 	onChange: Dispatch<SetStateAction<Partial<RegistrationData>>>;
 }> = ({ onChange }) => {

@@ -5,7 +5,7 @@ import { useAppConfig } from '../../../hooks/useAppConfig';
 import { ANY_LANGUAGE } from './LanguageInput';
 
 /**
- * The centres with a counsellor who speaks `language` (ADR-039). When none
+ * The centres with a counsellor who speaks `language` (ADR-040). When none
  * does, all of them, with `matched` false, so the person is never left
  * without a centre. Each centre's languages are asked for once: the list
  * re-renders often, and only its centres decide what to ask.

@@ -10,7 +10,7 @@ import { textIn } from '../journey/journeyModel';
 import { Text } from '../text/Text';
 
 /**
- * What the person answered in the registration process (ADR-039), in the
+ * What the person answered in the registration process (ADR-040), in the
  * counsellor's language where it was translated, otherwise in German.
  */
 export const AskerRegistrationAnswers = () => {

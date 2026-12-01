@@ -12,7 +12,7 @@ export type ConditionRule =
 	  };
 
 /**
- * When a page of a registration process is shown (ADR-039): all or any of
+ * When a page of a registration process is shown (ADR-040): all or any of
  * its rules hold. A page without one is always shown.
  */
 export interface PageCondition {

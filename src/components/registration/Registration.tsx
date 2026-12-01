@@ -202,7 +202,7 @@ export const Registration = () => {
 	const { locale } = useContext(LocaleContext);
 
 	const [stepData, setStepData] = useState<Partial<RegistrationData>>({});
-	/* A process page shows only while its condition holds (ADR-039). What the
+	/* A process page shows only while its condition holds (ADR-040). What the
 	   current page holds counts already, so "Weiter" goes to the right page. */
 	const availableSteps = useShownSteps(allSteps, {
 		...registrationData,

@@ -17,7 +17,7 @@ export const AskerInfoData = () => {
 	]);
 	const { activeSession } = useContext(ActiveSessionContext);
 	/* A value stored as a code (an age range, a state) has a label; an age in
-	   years from a registration process (ADR-039) has none and shows as it is. */
+	   years from a registration process (ADR-040) has none and shows as it is. */
 	const valueLabel = (type: string, value: string) => {
 		const key = handleNumericTranslation(
 			getUserDataTranslateBase(activeSession.item.consultingType),

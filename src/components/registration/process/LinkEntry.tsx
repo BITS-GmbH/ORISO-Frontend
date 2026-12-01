@@ -5,7 +5,7 @@ import { apiGetLinkJourney } from '../../../api/apiGetJourney';
 import { Loading } from '../../app/Loading';
 
 /**
- * A link of its own (`/l/<slug>`, ADR-039): the registration with the link's
+ * A link of its own (`/l/<slug>`, ADR-040): the registration with the link's
  * process, its topic (when it names exactly one) and its centre. An unknown
  * link opens the normal registration.
  */

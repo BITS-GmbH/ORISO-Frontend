@@ -24,7 +24,7 @@ export type RegistrationStep = {
 	}>;
 	name: string;
 	mandatoryFields?: string[];
-	/** A process page (ADR-039): its blocks, and when it is shown. */
+	/** A process page (ADR-040): its blocks, and when it is shown. */
 	processPage?: {
 		stepIds: string[];
 		when?: PageCondition;

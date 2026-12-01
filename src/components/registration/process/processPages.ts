@@ -4,7 +4,7 @@ import type { RegistrationData } from '../../../globalState';
 
 /**
  * The check-in of a Mailberatung journey as the admin grouped it into pages
- * (ADR-039). Asked first, the topic choice is page 1 and nothing else; the
+ * (ADR-040). Asked first, the topic choice is page 1 and nothing else; the
  * process that runs every topic may ask for it later. A journey without stored
  * pages shows each check-in step on a page of its own.
  */
