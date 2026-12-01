@@ -20,6 +20,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { RegistrationContext, RegistrationData } from '../../../globalState';
 import { apiGetTopicsData } from '../../../api/apiGetTopicsData';
+import { LocaleContext } from '../../../globalState/context/LocaleContext';
 import type { TopicsDataInterface } from '../../../globalState/interfaces';
 import { OrisoTextField } from '../../form/OrisoTextField';
 import { textIn, type JourneyStep } from '../../journey/journeyModel';
@@ -131,13 +132,18 @@ export const GenderInput: FC<BlockProps> = ({ step, language, onChange }) => {
 	);
 };
 
+/** The topics in the chosen language, loaded again when it changes. */
 const useTopics = () => {
+	const { locale } = useContext(LocaleContext);
 	const [topics, setTopics] = useState<TopicsDataInterface[]>();
 	useEffect(() => {
 		let cancelled = false;
-		apiGetTopicsData()
+		// LocaleProvider writes the `lang` cookie that picks the topic language
+		// in its own effect, after this one: let it run first.
+		Promise.resolve()
+			.then(() => (cancelled ? undefined : apiGetTopicsData()))
 			.then((loaded) => {
-				if (!cancelled) setTopics(loaded ?? []);
+				if (!cancelled && loaded) setTopics(loaded);
 			})
 			.catch(() => {
 				if (!cancelled) setTopics([]);
@@ -145,7 +151,7 @@ const useTopics = () => {
 		return () => {
 			cancelled = true;
 		};
-	}, []);
+	}, [locale]);
 	return topics;
 };
 
