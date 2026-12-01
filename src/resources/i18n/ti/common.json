@@ -4212,6 +4212,34 @@
 		"stepScroll": {
 			"back": "ዝሓለፉ ስጉምትታት",
 			"forward": "ዝቕጽሉ ስጉምትታት"
+		},
+		"ageYears": {
+			"placeholder": "ንኣብነት 25",
+			"unit": "ዓመት"
+		},
+		"counsellingLanguage": {
+			"any": "ዝኾነ ቋንቋ ይኸውን",
+			"dropdown": "ቋንቋ ምረጹ",
+			"headline": "ብኣየናይ ቋንቋ ምኽሪ ክትረኽቡ ትደልዩ?",
+			"noMatch": "ኣብ ጥቓኹም ብዚ ቋንቋ ዚመኽር የለን። ኣብ ጥቓኹም ዘለዋ ኩለን ማእከላት ምኽሪ እነሀ።"
+		},
+		"gender": {
+			"MALE": "ተባዕታይ",
+			"FEMALE": "ኣንስተይቲ",
+			"DIVERS": "ካልእ",
+			"NOT_PROVIDED": "ኣይተገልጸን"
+		},
+		"process": {
+			"previewSkipped": "ብመልስታት ናይዚ ቅድመ-ርእይቶ፡ እዚ ገጽ ምተሰገረ።"
+		},
+		"statsPostcode": {
+			"title": "ኣበይ ትነብሩ?",
+			"placeholder": "ንኣብነት 10115"
+		},
+		"agencyList": {
+			"loading": "ማእከላት ምኽሪ ይጽዓና ኣለዋ …",
+			"none": "ንዚ ኣርእስቲ ሕጂ ማእከል ምኽሪ የለን።",
+			"single": "ማእከል ምኽሪኹም፡ {{centre}}"
 		}
 	},
 	"releaseNote": {
@@ -5515,6 +5543,9 @@
 		},
 		"header": {
 			"title": "ተወሳኺ ሓበሬታ ብዛዕባ እቲ ተማኻሪ"
+		},
+		"registrationAnswers": {
+			"title": "ካብ ምዝገባ ዝተረኽበ ሓበሬታ"
 		}
 	},
 	"videoCall": {

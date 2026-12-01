@@ -116,6 +116,12 @@ import {
 } from './groupInviteEntry/groupInviteEntryState';
 import { parseGroupChatInviteId } from '../groupChat/groupChatInviteLink';
 import { TemporaryJoinToggle } from './TemporaryJoinToggle';
+import {
+	nextShownStepName,
+	successorOfVisited,
+	useShownSteps
+} from './process/useShownSteps';
+import { answersOfShownSteps } from './process/pageConditions';
 
 /**
  * This type of registration is currently not supporting:
@@ -185,7 +191,7 @@ export const Registration = () => {
 		setDisabledNextButton,
 		updateRegistrationData,
 		registrationData,
-		availableSteps,
+		availableSteps: allSteps,
 		registrationConsultingType,
 		hasRegistrationDataError,
 		retryRegistrationData
@@ -196,6 +202,12 @@ export const Registration = () => {
 	const { locale } = useContext(LocaleContext);
 
 	const [stepData, setStepData] = useState<Partial<RegistrationData>>({});
+	/* A process page shows only while its condition holds (ADR-040). What the
+	   current page holds counts already, so "Weiter" goes to the right page. */
+	const availableSteps = useShownSteps(allSteps, {
+		...registrationData,
+		...stepData
+	});
 	/* Read from the submission module, not held here: this screen is remounted
 	   while the account is being created (see `registrationSubmission`), and
 	   local state starts over at `false` — putting the account form, password
@@ -405,6 +417,14 @@ export const Registration = () => {
 	// :step) redirects to the first step — dev's stabilized entry, no separate
 	// welcome screen.
 	const activeStep = availableSteps[currStepIndex];
+
+	const visitedSteps = React.useRef<string[]>([]);
+	if (activeStep && visitedSteps.current.at(-1) !== activeStep.name) {
+		visitedSteps.current.push(activeStep.name);
+	}
+	const hiddenStepSuccessor =
+		nextShownStepName(allSteps, availableSteps, step) ??
+		successorOfVisited(availableSteps, visitedSteps.current);
 
 	const firstStepUrl = useMemo(
 		() => makeStepUrl(availableSteps[0]?.name || 'topic-selection'),
@@ -816,6 +836,12 @@ export const Registration = () => {
 			mergedData;
 		const data = {
 			...submittable,
+			processAnswers: answersOfShownSteps(
+				submittable.processAnswers,
+				new Set(
+					availableSteps.flatMap((s) => s.processPage?.stepIds ?? [])
+				)
+			),
 			email: isContextEmailCollectionAllowed(
 				tenant?.settings,
 				groupJoin ? 'SELF_HELP' : 'AGENCY_COUNSELLING'
@@ -824,7 +850,13 @@ export const Registration = () => {
 				: undefined,
 			mainTopicId: selectedTopic?.id?.toString(),
 			topicId: selectedTopic?.id?.toString(),
-			topicIds: selectedTopic?.id ? [selectedTopic.id] : [],
+			topicIds: [
+				...new Set(
+					[selectedTopic?.id, ...(mergedData.topicIds ?? [])].filter(
+						(id): id is number => typeof id === 'number'
+					)
+				)
+			],
 			agencyId: mergedData.agency?.id?.toString(),
 			postcode: mergedData.zipcode,
 			termsAccepted: 'true',
@@ -1125,6 +1157,18 @@ export const Registration = () => {
 									currentStepName={step}
 									visibleStepNames={availableSteps.map(
 										({ name }) => name
+									)}
+									customSteps={availableSteps.flatMap(
+										(candidate) =>
+											'label' in candidate &&
+											typeof candidate.label === 'string'
+												? [
+														{
+															name: candidate.name,
+															label: candidate.label
+														}
+													]
+												: []
 									)}
 									clickableStepNames={
 										clickableStepperStepNames
@@ -1474,7 +1518,14 @@ export const Registration = () => {
 								</RegistrationCompletionProvider>
 							</>
 						) : (
-							<Navigate to={firstStepUrl} replace />
+							<Navigate
+								to={
+									hiddenStepSuccessor
+										? makeStepUrl(hiddenStepSuccessor)
+										: firstStepUrl
+								}
+								replace
+							/>
 						)}
 					</Box>
 				</RegistrationTopicSearchContext.Provider>

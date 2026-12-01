@@ -4207,6 +4207,34 @@
 		"stepScroll": {
 			"back": "Previous steps",
 			"forward": "Next steps"
+		},
+		"counsellingLanguage": {
+			"headline": "In which language would you like to be counselled?",
+			"dropdown": "Choose a language",
+			"any": "Any language is fine",
+			"noMatch": "Nobody near you counsels in this language. Here are all counselling centres near you."
+		},
+		"ageYears": {
+			"placeholder": "e.g. 25",
+			"unit": "years"
+		},
+		"gender": {
+			"MALE": "Male",
+			"FEMALE": "Female",
+			"DIVERS": "Diverse",
+			"NOT_PROVIDED": "Not specified"
+		},
+		"process": {
+			"previewSkipped": "With the answers given in this preview, this page would be skipped."
+		},
+		"statsPostcode": {
+			"title": "Where do you live?",
+			"placeholder": "e.g. 10115"
+		},
+		"agencyList": {
+			"loading": "Loading the counselling centres …",
+			"none": "There is no counselling centre for this topic at the moment.",
+			"single": "Your counselling centre: {{centre}}"
 		}
 	},
 	"releaseNote": {
@@ -5509,6 +5537,9 @@
 		},
 		"header": {
 			"title": "Additional client information"
+		},
+		"registrationAnswers": {
+			"title": "Answers from the registration"
 		}
 	},
 	"videoCall": {

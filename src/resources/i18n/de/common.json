@@ -4261,6 +4261,34 @@
 		"stepScroll": {
 			"back": "Vorige Schritte",
 			"forward": "Nächste Schritte"
+		},
+		"counsellingLanguage": {
+			"headline": "In welcher Sprache möchten Sie beraten werden?",
+			"dropdown": "Sprache wählen",
+			"any": "Egal, jede Sprache ist recht",
+			"noMatch": "In Ihrer Nähe berät niemand in dieser Sprache. Hier sind alle Beratungsstellen in Ihrer Nähe."
+		},
+		"ageYears": {
+			"placeholder": "z.B. 25",
+			"unit": "Jahre"
+		},
+		"gender": {
+			"MALE": "Männlich",
+			"FEMALE": "Weiblich",
+			"DIVERS": "Divers",
+			"NOT_PROVIDED": "Keine Angabe"
+		},
+		"process": {
+			"previewSkipped": "Mit den Antworten in dieser Vorschau würde diese Seite übersprungen."
+		},
+		"statsPostcode": {
+			"title": "Wo wohnen Sie?",
+			"placeholder": "z.B. 10115"
+		},
+		"agencyList": {
+			"loading": "Die Beratungsstellen werden geladen …",
+			"none": "Für dieses Thema gibt es gerade keine Beratungsstelle.",
+			"single": "Ihre Beratungsstelle: {{centre}}"
 		}
 	},
 	"releaseNote": {
@@ -5561,6 +5589,9 @@
 		},
 		"header": {
 			"title": "Zusätzliche Angaben zur ratsuchenden Person"
+		},
+		"registrationAnswers": {
+			"title": "Angaben aus der Registrierung"
 		}
 	},
 	"videoCall": {

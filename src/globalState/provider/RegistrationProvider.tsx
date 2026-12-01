@@ -31,6 +31,15 @@ import {
 } from '../../components/registration/registrationSteps';
 import { getGroupInviteTopicId } from '../../components/registration/groupInviteEntry/groupInviteEntryState';
 import { agencyExcludesTopic } from '../../components/registration/agencyTopicMatch';
+import { useTranslation } from 'react-i18next';
+import {
+	apiGetLinkJourney,
+	apiGetRegistrationJourney
+} from '../../api/apiGetJourney';
+import type { StepAnswers } from '../../components/journey/journeyModel';
+import type { JourneyWithPages } from '../../components/registration/process/processPages';
+import type { AgencyRule } from '../../components/registration/process/pageConditions';
+import { processSteps } from '../../components/registration/process/processSteps';
 
 export const RegistrationContext = createContext<RegistrationContextInterface>(
 	{}
@@ -52,6 +61,21 @@ interface SessionStorageData {
 	state?: string;
 	/** Set by a registration add-on (`registration.agency-finder`), sent with the registration. */
 	registrationRef?: string;
+	/** Answers to the own questions of the topic's process (ADR-040), per check-in step. */
+	processAnswers?: Record<string, StepAnswers>;
+	/** The process those answers belong to; the server reads its questions from it. */
+	processJourneyId?: string;
+	/** The language the person wants to be counselled in; narrows the centres. */
+	counsellingLanguage?: string;
+	/** Process blocks that fill the session's own fields (ADR-040). */
+	gender?: string;
+	/** The age block asks years, not an age code of the consulting type. */
+	ageInYears?: boolean;
+	/** The person typed the postcode; a centre's own postcode no longer stands in for it. */
+	postcodeTyped?: boolean;
+	/** The postcode sent is the chosen centre's, so statistics can leave it out. */
+	postcodeFromCentre?: boolean;
+	topicIds?: number[];
 }
 
 export interface RegistrationData extends SessionStorageData {
@@ -69,6 +93,8 @@ interface RegistrationContextInterface {
 	updateRegistrationData?: (data: Partial<RegistrationData>) => void;
 	registrationConsultingType?: ConsultingTypeInterface | null;
 	availableSteps?: RegistrationStep[];
+	/** The process's rules that narrow the centres by answers (ADR-040). */
+	processAgencyRules?: AgencyRule[];
 	hasConsultantError?: boolean;
 	hasAgencyError?: boolean;
 	hasTopicError?: boolean;
@@ -207,11 +233,36 @@ export function RegistrationProvider({ children }: PropsWithChildren<{}>) {
 		};
 	}, [registrationData?.agency?.consultingType, loadAttempt]);
 
+	const { i18n } = useTranslation();
+	const [process, setProcess] = useState<JourneyWithPages | null>(null);
+	const processTopicId = registrationData?.mainTopic?.id;
+	const processLink = getUrlParameter('link');
 	useEffect(() => {
-		setAvailableSteps(
-			mergeRegistrationSteps(preselectedSteps, registrationConsultingType)
+		let cancelled = false;
+		// Without a topic yet: the process that asks for it later, if there is one.
+		(processLink
+			? apiGetLinkJourney(processLink)
+			: apiGetRegistrationJourney(processTopicId)
+		).then((answer) => {
+			if (!cancelled)
+				setProcess(answer.journey as JourneyWithPages | null);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [processTopicId, processLink]);
+
+	useEffect(() => {
+		const platformSteps = mergeRegistrationSteps(
+			preselectedSteps,
+			registrationConsultingType
 		);
-	}, [preselectedSteps, registrationConsultingType]);
+		setAvailableSteps(
+			process?.phases.departure?.length
+				? processSteps(process, platformSteps, i18n.language || 'de')
+				: platformSteps
+		);
+	}, [preselectedSteps, registrationConsultingType, process, i18n.language]);
 
 	// Init already stored data from session storage
 	useEffect(() => {
@@ -336,6 +387,16 @@ export function RegistrationProvider({ children }: PropsWithChildren<{}>) {
 		},
 		[]
 	);
+	const processJourneyId = process?.id;
+	useEffect(() => {
+		if (registrationData?.processJourneyId !== processJourneyId) {
+			updateRegistrationData({ processJourneyId });
+		}
+	}, [
+		processJourneyId,
+		registrationData?.processJourneyId,
+		updateRegistrationData
+	]);
 
 	useEffect(() => {
 		// Keep the saved draft intact while its agency and topic data load.
@@ -591,6 +652,7 @@ export function RegistrationProvider({ children }: PropsWithChildren<{}>) {
 			updateRegistrationData: updateRegistrationData,
 			registrationConsultingType,
 			availableSteps,
+			processAgencyRules: process?.agencyRules,
 			hasConsultantError,
 			hasAgencyError,
 			hasTopicError,
@@ -602,6 +664,7 @@ export function RegistrationProvider({ children }: PropsWithChildren<{}>) {
 			inviteTopicFailed,
 			retryRegistrationData,
 			availableSteps,
+			process,
 			disabledNextButton,
 			hasAgencyError,
 			hasConsultantError,
