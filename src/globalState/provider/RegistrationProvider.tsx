@@ -73,6 +73,8 @@ interface SessionStorageData {
 	ageInYears?: boolean;
 	/** The person typed the postcode; a centre's own postcode no longer stands in for it. */
 	postcodeTyped?: boolean;
+	/** The postcode sent is the chosen centre's, so statistics can leave it out. */
+	postcodeFromCentre?: boolean;
 	topicIds?: number[];
 }
 

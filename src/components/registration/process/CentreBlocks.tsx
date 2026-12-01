@@ -56,7 +56,12 @@ export const StatsPostcode: FC<BlockProps> = ({ step, language, onChange }) => {
 	const valid = isPersonPostcode(value);
 	useReady(valid);
 	useEffect(() => {
-		if (valid) onChange({ zipcode: value, postcodeTyped: true });
+		if (valid)
+			onChange({
+				zipcode: value,
+				postcodeTyped: true,
+				postcodeFromCentre: false
+			});
 	}, [onChange, valid, value]);
 	const title =
 		textIn(step.title, language) || t('registration.statsPostcode.title');
@@ -157,7 +162,10 @@ export const AgencyList: FC<BlockProps> = ({ step, language, onChange }) => {
 			agency: chosen,
 			...(keepTyped || !hasRealPostcode(chosen)
 				? {}
-				: { zipcode: chosen.postcode as string })
+				: {
+						zipcode: chosen.postcode as string,
+						postcodeFromCentre: true
+					})
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only the chosen centre changes it
 	}, [chosen?.id, onChange]);
